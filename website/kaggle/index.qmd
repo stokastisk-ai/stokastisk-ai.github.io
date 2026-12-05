@@ -15,4 +15,4 @@ Notebooks are generated in the Enigma repository and copied unchanged into `stok
 | 06 TP=1 Playground and live health | close two gaps | both | finite | NOT_TESTED |
 | 07 interactive Playground | manual use | both | interactive, explicit stop | NOT_TESTED |
 
-Notebooks 05–07 and the updated 04 are in open pull requests until merged. Secrets are `ENIGMA_RUNTIME_TOKEN` and `HF_TOKEN`. Download the evidence ZIP before ending a session. FAIL, BLOCKED, SKIPPED and NOT_TESTED are different results.
+Secrets are `ENIGMA_RUNTIME_TOKEN` and `HF_TOKEN`. Download the evidence ZIP before ending a session. FAIL, BLOCKED, SKIPPED and NOT_TESTED are different results.

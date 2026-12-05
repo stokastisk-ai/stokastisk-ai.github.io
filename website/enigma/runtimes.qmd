@@ -10,8 +10,8 @@ A connector registers its runtime with self-reported GPU inventory and model, op
 | Online | last heartbeat at most 150 s old |
 | Stale | heartbeat 150–600 s old |
 | Offline | heartbeat older than 600 s and no run information |
-| Stopped | the connector closed its run (clean stop). *In review, not yet deployed.* |
-| Disconnected | the run was never closed and the heartbeat ran out, or the run was aborted. *In review, not yet deployed.* |
+| Stopped | the connector closed its run (clean stop). *Merged; not yet deployed to the live console.* |
+| Disconnected | the run was never closed and the heartbeat ran out, or the run was aborted. *Merged; not yet deployed to the live console.* |
 | Never connected | credential issued, no registration yet |
 | Disabled | turned off by a workspace administrator |
 
