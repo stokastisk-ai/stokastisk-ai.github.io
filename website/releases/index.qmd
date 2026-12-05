@@ -1,0 +1,25 @@
+---
+title: "Releases, compatibility and known issues"
+description: "Stable and candidate Stokastisk releases, compatibility changes, known issues and production-readiness limits."
+---
+
+## Stable
+
+`0.1.0` wheel build 5, SHA-256 `fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e`. [GitHub release v0.1.0](https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0) · [Package index](https://stokastisk-ai.github.io/stokastisk/simple/) · [Release verification](../user-guide/release-verification.qmd)
+
+## Candidate (experimental)
+
+`0.1.0-7rc1`, not published and not an install target. [Evidence](../evidence/candidate-7rc1.qmd).
+
+## Compatibility changes
+
+Build 5 differs from build 3 only in compatibility reporting and one error message. 7rc1 changes one attention source file for SM75.
+
+## Known issues
+
+* Gemma 3 1B IT does not start on build 5 on a T4.
+* Installing build 5 downgrades `pydantic-settings` from 2.16.3 to 2.16.2.
+* The Kaggle image already has `pip check` conflicts (eight in the 2026-12-04 session); Stokastisk added none.
+* Qwen2.5 has not been re-run on the 7rc1 candidate.
+
+[Changelog](../changelog.qmd) · [Readiness and limitations](../user-guide/production-limitations.qmd)

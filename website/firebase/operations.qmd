@@ -1,0 +1,22 @@
+---
+title: "Indexes, deployment and rollback"
+description: "How Firestore rules and indexes are changed, deployed, verified and rolled back, and how Hosting is deployed."
+---
+
+## Indexes
+
+Edit in `stokastisk-ai/firebase`, run `npm run sync:write`, `npm run validate && npm run audit:queries && npm test`, then the owner runs `npm run deploy:indexes` and `npm run verify:production` until every index is READY. Production indexes are never deleted by the tooling.
+
+## Rules
+
+Deploy only a reviewed rules change after the emulator tests pass:
+
+```bash
+npx firebase deploy --only firestore:rules --project engima-60fb0
+```
+
+Roll back by deploying the previous reviewed revision of `firestore.rules`.
+
+## Hosting
+
+Deployed from the Enigma repository, from `main` only, after tests pass. Roll back to the previous release in the Firebase console (Hosting → release history).

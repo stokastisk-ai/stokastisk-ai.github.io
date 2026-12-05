@@ -1,0 +1,10 @@
+---
+title: "Security reporting"
+description: "How to report a security problem in Stokastisk, Enigma or the Firebase configuration."
+---
+
+Report privately through the repository's **Security → Report a vulnerability** page where available, otherwise open an issue that asks for a private channel **without** details, tokens or logs containing secrets.
+
+Repositories: [stokastisk](https://github.com/stokastisk-ai/stokastisk/security), [enigma](https://github.com/stokastisk-ai/enigma/security).
+
+Never post runtime credentials, Hugging Face tokens, cookies or private keys.

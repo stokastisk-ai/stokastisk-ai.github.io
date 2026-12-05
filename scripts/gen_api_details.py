@@ -4,7 +4,7 @@
 Every public module-level class, function, constant and every public method/property of the SDK gets a section with its signature,
 parameter table (type, default, meaning), return value, exceptions raised in the body, docstring or site note, source link and
 a documentation-status label. Sections carry explicit ids (#stokastisk.engine.LLM.generate) so cross-links resolve.
-Usage: gen_api_details.py STAGED_DIR   (writes STAGED_DIR/website/user_guide/api-*.qmd)
+Called by build_site.py: generate(sdk_dir, site_dir, commit) writes site_dir/user-guide/api-*.qmd.
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ def render_entry(key, e, note, sha, level) -> list[str]:
     src = f"https://github.com/stokastisk-ai/stokastisk/blob/{sha}/{e['file']}#L{e['line']}"
     label = {"complete": "documented", "partial": "partially documented", "internal": "internal helper (public by name only)"}[status]
     how = "source docstring" if e["doc"] else ("site note" if note and note.get("s") else "signature only")
-    out.append(f"*{e['kind']}* · `{e['module']}` · [source]({src}){{.gd-no-link}} · status: **{label}** ({how})")
+    out.append(f"*{e['kind']}* · `{e['module']}` · [source]({src}) · status: **{label}** ({how})")
     out.append("")
     summary = clean_doc(e["doc"]) if e["doc"] else (note or {}).get("s", "")
     if summary:
@@ -91,17 +91,14 @@ ALLKEYS: set = set()
 PAGE_OF: dict = {}
 
 
-def main() -> None:
-    staged = Path(sys.argv[1])
-    sha = (staged / "STAGED_FROM.json").read_text()
-    sha = re.search(r'"commit":\s*"([0-9a-f]{40})"', sha).group(1)
-    model = build_model(staged / "sdk" / "stokastisk")
-    notes = load_notes(staged / "website" / "api-notes.yml")
+def generate(sdk_dir: Path, site_dir: Path, sha: str) -> None:
+    model = build_model(sdk_dir / "sdk" / "stokastisk")
+    notes = load_notes(site_dir / "api-notes.yml")
     ALLKEYS.update(k for k in model)
     stale = [k for k in notes if k not in model]
     if stale:
         print("WARNING: notes for names that no longer exist:", ", ".join(stale))
-    ug = staged / "website" / "user_guide"
+    ug = site_dir / "user-guide"
     used = set()
     for slug, _t, _d, mods in GROUPS:                       # first pass: which page holds which object (for cross-page links)
         for k, e in model.items():
@@ -134,6 +131,3 @@ def main() -> None:
     left = [k for k, e in model.items() if e["kind"] != "module" and k not in used]
     print(f"wrote {len(GROUPS)} API detail pages covering {len(used)} objects; not placed: {len(left)} {left[:5]}")
 
-
-if __name__ == "__main__":
-    main()

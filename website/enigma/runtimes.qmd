@@ -1,0 +1,18 @@
+---
+title: "Runtimes and lifecycle states"
+description: "Runtime registration, heartbeats, and what Online, Stale, Stopped, Disconnected, Offline, Never connected and Disabled mean."
+---
+
+A connector registers its runtime with self-reported GPU inventory and model, opens a *run*, and sends a heartbeat every 60 s.
+
+| State | Meaning |
+|---|---|
+| Online | last heartbeat at most 150 s old |
+| Stale | heartbeat 150–600 s old |
+| Offline | heartbeat older than 600 s and no run information |
+| Stopped | the connector closed its run (clean stop). *In review, not yet deployed.* |
+| Disconnected | the run was never closed and the heartbeat ran out, or the run was aborted. *In review, not yet deployed.* |
+| Never connected | credential issued, no registration yet |
+| Disabled | turned off by a workspace administrator |
+
+There is no separate *Idle* state: an online runtime with no job is shown as Online.

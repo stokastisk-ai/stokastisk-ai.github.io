@@ -1,0 +1,21 @@
+---
+title: "Development, testing and release engineering"
+description: "Local development, test commands, contribution workflow and how a release candidate is promoted."
+---
+
+Python work uses the system `python3.13` and `pip`. The development workstation GPU is never used for CUDA claims.
+
+| Repository | Local checks |
+|---|---|
+| stokastisk | `python3.13 -m pytest tests` |
+| enigma | `python3.13 -m pytest --ignore=tests/firebase_emulator`; in `apps/web`: `npm run typecheck && npm run lint && npm run test:unit`; emulator suites with the Firebase CLI |
+| firebase | `npm run typecheck && npm run lint && npm run validate && npm test` |
+| documentation | `python3.13 scripts/build_site.py --sdk-repo ../Project-Stokastisk`, then `python3.13 -m http.server -d _site 8000` |
+
+## Contributing
+
+Work on a branch, open a pull request, record the tests actually run. Pull requests are not merged automatically.
+
+## Release engineering
+
+Published wheels and tags are never overwritten. A candidate becomes a build only after the [release acceptance checklist](https://github.com/stokastisk-ai/stokastisk/blob/d46873ed85aad82915969c81e995c700f9475b64/docs/RELEASE_ACCEPTANCE_CHECKLIST.md) passes and the owner approves. (The checklist arrives with the open 7rc1 evidence pull request.)

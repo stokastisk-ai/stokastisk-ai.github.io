@@ -1,0 +1,21 @@
+---
+title: "Enigma architecture"
+description: "Enigma is a static Next.js console on Firebase Hosting plus a Python connector running next to Stokastisk in Kaggle; there is no application server."
+---
+
+```{mermaid}
+flowchart LR
+  U[Browser: static Next.js console] --> A[Firebase Auth]
+  U --> S[(Cloud Firestore + Security Rules)]
+  subgraph Kaggle 2 x T4
+    V[Stokastisk build / vLLM on 127.0.0.1] --- C[enigma_connector]
+  end
+  C -->|runtime identity, REST| S
+```
+
+* There is no production application server, Cloud Function or inbound tunnel. Security Rules are the authorisation layer.
+* The model server listens on `127.0.0.1` only. The connector makes outbound HTTPS calls.
+* The console is at <https://engima-60fb0.web.app/app>. The project id `engima-60fb0` is spelled that way on purpose.
+* A runtime exists only while a Kaggle session runs. Nothing keeps it alive.
+
+Source: [stokastisk-ai/enigma](https://github.com/stokastisk-ai/enigma).

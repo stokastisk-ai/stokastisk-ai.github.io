@@ -1,0 +1,7 @@
+---
+title: "Page not found"
+description: "The requested page does not exist on the Stokastisk AI documentation site."
+sidebar: false
+---
+
+Try the [home page](/index.qmd), [getting started](/getting-started/index.qmd) or the [API reference](/reference/index.qmd), or use search.

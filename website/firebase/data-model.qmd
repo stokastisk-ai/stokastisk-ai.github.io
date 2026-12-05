@@ -1,0 +1,17 @@
+---
+title: "Firestore data model"
+description: "Collections used by Enigma, from users and runtime identities to workspaces, jobs, events, telemetry and audit."
+---
+
+| Path | Content |
+|---|---|
+| `users/{uid}` | profile and limits |
+| `slugs/{slug}` | workspace slug reservation |
+| `runtimeIdentities/{authUid}` | binding of a runtime credential to one workspace, project and runtime |
+| `workspaces/{ws}/members`, `projects`, `runtimes`, `runs` | tenancy and sessions |
+| `workspaces/{ws}/conversations/{c}/messages` | chat history |
+| `workspaces/{ws}/jobs/{j}/events` | job state and immutable stream batches |
+| `workspaces/{ws}/telemetry` | bounded GPU and vLLM sample batches |
+| `workspaces/{ws}/diagnostics`, `audit` | diagnostics and append-only audit |
+
+Retention: the Spark plan has no managed TTL. Pruning and backup are owner-run local commands.

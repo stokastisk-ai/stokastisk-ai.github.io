@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+$primary: #338ced;
+$link-color: #7ab4f5;
+/*-- scss:rules --*/
+.table { display: block; overflow-x: auto; }
+main p code, main li code, main h1, main td code { overflow-wrap: anywhere; word-break: break-word; }
+.state { font-weight: 600; white-space: nowrap; }
+.viz-root { --series-1: #338ced; --ink: #efefef; --muted: #b4b4b4; --grid: #4a4a4a; }
+.viz-root svg { width: 100%; height: auto; max-width: 30rem; }
+.viz-root text { fill: var(--ink); font-size: 13px; }
+.viz-root text.muted { fill: var(--muted); }
+.viz-root rect.bar { fill: var(--series-1); }
+.viz-root line { stroke: var(--grid); }
+#quarto-content, main.content { min-width: 0; }
+div.sourceCode, pre.sourceCode { max-width: 100%; }
+@media (max-width: 767px) { pre code, pre.sourceCode code, code.sourceCode > span { white-space: pre-wrap !important; overflow-wrap: anywhere; } code.sourceCode > span { display: block; } main table { display: block; overflow-x: auto; max-width: 100%; } }
+@media (max-width: 767px) { main code { white-space: pre-wrap !important; word-break: break-word; overflow-wrap: anywhere; } main h1, main h2, main h3, main h4, main p, main li, main td, main th, #title-block-header h1 { overflow-wrap: anywhere; min-width: 0; } main table { display: block; overflow-x: auto; width: 100% !important; } .anchorjs-link { padding-left: 0 !important; } }

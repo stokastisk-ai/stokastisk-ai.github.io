@@ -1,0 +1,20 @@
+---
+title: "Firebase architecture"
+description: "The Firebase services Enigma actually uses on the Spark plan, and which repository owns rules, indexes and hosting."
+---
+
+| Service | Use |
+|---|---|
+| Hosting | static export of the console |
+| Authentication | people (email/password, Google, GitHub) and per-runtime identities |
+| Cloud Firestore | all application data; Security Rules authorise every access |
+
+Not used: Cloud Functions, Cloud Run, App Hosting, Cloud Storage, Realtime Database, App Check enforcement.
+
+| Responsibility | Owning repository |
+|---|---|
+| Security Rules and indexes | `stokastisk-ai/firebase` (authoritative) |
+| Byte-identical copies for emulator tests | `stokastisk-ai/enigma` (`firebase/`, hash lock) |
+| Hosting deployment | `stokastisk-ai/enigma` |
+
+CI on both sides fails if the copies drift.

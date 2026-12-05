@@ -1,0 +1,32 @@
+---
+title: "Getting started"
+description: "Python 3.13, a Kaggle dual-T4 notebook, a hash-verified install, the first inference and the optional Enigma connection."
+---
+
+## Requirements
+
+| Requirement | Value |
+|---|---|
+| Python | 3.13 |
+| Platform | Kaggle notebook, accelerator **GPU T4 × 2**, Internet ON |
+| Provided by Kaggle (not replaced) | PyTorch 2.11.0+cu130, Triton 3.6.0, CUDA 13.0 |
+
+Other GPUs and platforms are not supported.
+
+## Install and verify the artifact
+
+```bash
+!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+```
+
+pip refuses the file unless its SHA-256 matches. Build 5 is 38,057,515 bytes. Installing it downgrades `pydantic-settings` 2.16.3 → 2.16.2 because the wheel pins it; 2.16.3 is a security release, so use disposable sessions or decide deliberately.
+
+## First inference
+
+Continue with the [Quickstart](../user-guide/quickstart.qmd); details are in [Installation](../user-guide/installation.qmd) and [Release verification](../user-guide/release-verification.qmd).
+
+## Connect to Enigma (optional)
+
+1. Sign up at [the console](https://engima-60fb0.web.app/sign-up), create a runtime and copy its credential once.
+2. Store it as the Kaggle Secret `ENIGMA_RUNTIME_TOKEN`. Never paste it into a cell.
+3. Run an Enigma notebook from [Kaggle](../kaggle/index.qmd).

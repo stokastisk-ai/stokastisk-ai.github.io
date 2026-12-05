@@ -1,0 +1,16 @@
+---
+title: "Accounts, workspaces, projects and API keys"
+description: "How sign-in, onboarding, workspaces, projects, limits and runtime credentials work in Enigma."
+---
+
+## Sign-in
+
+Email and password (with email verification), Google or GitHub. One account per email address; a second provider is linked only after signing in with the first.
+
+## Workspaces and projects
+
+Onboarding creates one personal workspace with a default project. Self-service limits: 1 workspace, 3 runtimes, 100 prompts per UTC day. Joining an existing workspace or raising limits is an administrator operation.
+
+## API keys (runtime credentials)
+
+Each runtime has its own credential (`efb1.…`), shown once, with an expiry. It signs in a dedicated Firebase user that can reach only that runtime's documents. Revoke it on the **API keys** page; revocation applies to the next request. Store it only as a Kaggle Secret.

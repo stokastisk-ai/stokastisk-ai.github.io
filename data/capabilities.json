@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "states": [
+  "PASS",
+  "FAIL",
+  "BLOCKED",
+  "NOT_TESTED",
+  "EXPERIMENTAL",
+  "HISTORICAL"
+ ],
+ "evidence": {
+  "candidate-7rc1-2026-12-04": {
+   "file": "data/evidence/candidate-7rc1-2026-12-04.json",
+   "page": "/evidence/candidate-7rc1.html",
+   "date": "2026-12-04"
+  },
+  "stokastisk-build3-kaggle": {
+   "page": "/user-guide/kaggle-examples.html",
+   "date": "2026-11-14"
+  },
+  "gemma3-build5-2026-12-03": {
+   "page": "/sdk/triton-attention.html",
+   "date": "2026-12-03"
+  }
+ },
+ "capabilities": [
+  {
+   "group": "Stokastisk",
+   "capability": "Qwen2.5-0.5B-Instruct TP=1/TP=2/PP=2, FP16",
+   "artifact": "build 3",
+   "state": "HISTORICAL",
+   "evidence": "stokastisk-build3-kaggle",
+   "note": "inherited by build 5; build 5 not run on a GPU for this"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Qwen2.5-3B and Coder-7B TP=2/PP=2, FP16",
+   "artifact": "build 3",
+   "state": "HISTORICAL",
+   "evidence": "stokastisk-build3-kaggle",
+   "note": ""
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Gemma 3 1B IT, FP32",
+   "artifact": "build 5",
+   "state": "FAIL",
+   "evidence": "gemma3-build5-2026-12-03",
+   "note": "global attention needs 81920 bytes of shared memory"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "SM75 attention kernels (9 cases) against reference",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": ""
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "NCCL all-reduce on two distinct GPUs",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "shared-memory transport"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Gemma 3 1B IT TP=1, FP32: offline, serving, benchmark, shutdown",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "experimental artifact"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Gemma 3 1B IT TP=2, FP32: offline, serving, benchmark, shutdown",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "experimental artifact"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Gemma 3 1B IT PP=2, FP32: offline, serving, benchmark, shutdown",
+   "artifact": "7rc1",
+   "state": "EXPERIMENTAL",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "passed; PP is experimental"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Gemma 3 1B IT, FP16",
+   "artifact": "7rc1",
+   "state": "BLOCKED",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "engine refuses float16 for gemma3_text"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "TP=2 combined with PP=2",
+   "artifact": "7rc1",
+   "state": "BLOCKED",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": "needs 4 GPUs"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Qwen2.5 regression",
+   "artifact": "7rc1",
+   "state": "NOT_TESTED",
+   "evidence": null,
+   "note": "notebook 05"
+  },
+  {
+   "group": "Stokastisk",
+   "capability": "Structured output",
+   "artifact": "7rc1",
+   "state": "NOT_TESTED",
+   "evidence": null,
+   "note": "notebook 05"
+  },
+  {
+   "group": "Enigma",
+   "capability": "Registration, runtime scope, heartbeat, telemetry, shutdown",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": ""
+  },
+  {
+   "group": "Enigma",
+   "capability": "Playground TP=2, two verified jobs",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": ""
+  },
+  {
+   "group": "Enigma",
+   "capability": "Playground PP=2, two verified jobs",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "candidate-7rc1-2026-12-04",
+   "note": ""
+  },
+  {
+   "group": "Enigma",
+   "capability": "Playground TP=1",
+   "artifact": "7rc1",
+   "state": "NOT_TESTED",
+   "evidence": null,
+   "note": "notebook 06"
+  },
+  {
+   "group": "Enigma",
+   "capability": "Independent live health check",
+   "artifact": "7rc1",
+   "state": "NOT_TESTED",
+   "evidence": null,
+   "note": "notebook 06"
+  }
+ ]
+}
