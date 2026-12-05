@@ -1,0 +1,17 @@
+---
+title: "Stokastisk SDK"
+description: "Map of the Stokastisk SDK documentation: configuration, engine, serving, streaming, structured output, Triton attention, CUDA, NCCL, parallelism, diagnostics and memory."
+---
+
+| Topic | Page |
+|---|---|
+| Configuration | [Configuration](../user-guide/configuration.qmd) |
+| LLM engine | [Engine](../user-guide/engine.qmd) |
+| OpenAI-compatible serving and streaming | [Server](../user-guide/openai-server.qmd) |
+| Structured output | [Structured output](../user-guide/structured-output.qmd) |
+| Triton attention on SM75 | [Triton attention](triton-attention.qmd) |
+| CUDA and NCCL | [CUDA, NCCL, communication](../user-guide/cuda-nccl-communication.qmd) |
+| Topology and memory | [Topology and memory](../user-guide/topology-and-memory.qmd) |
+| Tensor and pipeline parallelism | [Parallelism](../user-guide/parallelism.qmd) |
+| Diagnostics | [Diagnostics](../user-guide/diagnostics-compatibility.qmd) |
+| Public API | [API reference](../reference/index.qmd) |

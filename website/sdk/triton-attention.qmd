@@ -1,0 +1,14 @@
+---
+title: "Triton attention on Tesla T4 (SM75)"
+description: "How Stokastisk uses TRITON_ATTN on SM75, the 65536-byte shared memory limit that stops Gemma 3 on build 5, and the narrow experimental candidate patch."
+---
+
+Stokastisk runs vLLM with `TRITON_ATTN` only. The SDK confirms the backend after start-up and raises on a mismatch. FlashAttention, FlashInfer and FlashMLA are removed from the wheel.
+
+## The Gemma 3 limit on build 5
+
+Compute capability 7.5 allows 65,536 bytes of shared memory per thread block. Gemma 3 1B has a padded attention head of 256; in FP32 build 5's global-attention kernel asks for 81,920 bytes, so the engine cannot start. The float16 route is closed: vLLM refuses `float16` for `gemma3_text`.
+
+## Experimental candidate patch
+
+`0.1.0-7rc1` halves the tile (32 → 16) in one Python source file, only when **all** hold: capability exactly 7.5, 4-byte elements, no KV quantization, padded head size 256, no sliding window. The kernel then compiles with 49,152 bytes. No native binary is rebuilt. Kernel results are in [the 7rc1 evidence](../evidence/candidate-7rc1.qmd).

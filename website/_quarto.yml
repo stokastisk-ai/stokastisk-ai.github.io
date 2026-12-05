@@ -1,0 +1,132 @@
+# Native Quarto website. Rendered from a staged copy by scripts/build_site.py (generated pages are added there).
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/og-image.png
+website:
+  title: "Stokastisk AI"
+  site-url: https://stokastisk-ai.github.io/
+  description: "Stokastisk is a Python 3.13 GPU inference SDK for Kaggle's dual NVIDIA Tesla T4; Enigma is its observability and serving console."
+  favicon: assets/icon.png
+  image: assets/og-image.png
+  open-graph: true
+  twitter-card: true
+  search: true
+  repo-url: https://github.com/stokastisk-ai/stokastisk
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    logo: assets/icon.png
+    logo-alt: "Stokastisk AI home"
+    background: "#14243d"
+    foreground: "#ffffff"
+    collapse-below: xl
+    left:
+      - {text: "Get started", href: getting-started/index.qmd}
+      - {text: "Stokastisk", href: sdk/index.qmd}
+      - {text: "Enigma", href: enigma/index.qmd}
+      - {text: "Firebase", href: firebase/index.qmd}
+      - {text: "Models", href: models/index.qmd}
+      - {text: "Kaggle", href: kaggle/index.qmd}
+      - {text: "Evidence", href: evidence/index.qmd}
+      - {text: "API", href: reference/index.qmd}
+      - {text: "Releases", href: releases/index.qmd}
+    right:
+      - {text: "GitHub", href: "https://github.com/stokastisk-ai/stokastisk"}
+      - {text: "Enigma app", href: "https://engima-60fb0.web.app/app"}
+  sidebar:
+    - id: docs
+      style: floating
+      search: false
+      collapse-level: 1
+      contents:
+        - section: "Get started"
+          contents:
+            - getting-started/index.qmd
+            - user-guide/installation.qmd
+            - user-guide/quickstart.qmd
+        - section: "Stokastisk SDK"
+          contents:
+            - sdk/index.qmd
+            - user-guide/configuration.qmd
+            - user-guide/engine.qmd
+            - user-guide/openai-server.qmd
+            - user-guide/structured-output.qmd
+            - sdk/triton-attention.qmd
+            - user-guide/cuda-nccl-communication.qmd
+            - user-guide/topology-and-memory.qmd
+            - user-guide/parallelism.qmd
+            - user-guide/diagnostics-compatibility.qmd
+            - user-guide/telemetry-benchmarking.qmd
+            - user-guide/errors-troubleshooting.qmd
+            - user-guide/architecture.qmd
+            - user-guide/dependency-compatibility.qmd
+            - user-guide/examples.qmd
+            - user-guide/faq.qmd
+        - section: "Enigma"
+          contents:
+            - enigma/index.qmd
+            - enigma/accounts.qmd
+            - enigma/runtimes.qmd
+            - enigma/playground.qmd
+            - enigma/monitoring.qmd
+            - enigma/connector.qmd
+            - enigma/troubleshooting.qmd
+        - section: "Firebase infrastructure"
+          contents:
+            - firebase/index.qmd
+            - firebase/data-model.qmd
+            - firebase/security.qmd
+            - firebase/operations.qmd
+        - section: "Models, Kaggle, evidence"
+          contents:
+            - models/index.qmd
+            - kaggle/index.qmd
+            - user-guide/kaggle-examples.qmd
+            - evidence/index.qmd
+            - evidence/candidate-7rc1.qmd
+            - user-guide/feature-matrix.qmd
+            - user-guide/release-verification.qmd
+            - user-guide/production-limitations.qmd
+        - section: "Development and releases"
+          contents:
+            - development/index.qmd
+            - development/security.qmd
+            - user-guide/native-build-release.qmd
+            - releases/index.qmd
+            - changelog.qmd
+            - license.qmd
+            - skills.qmd
+        - section: "API"
+          contents:
+            - reference/index.qmd
+            - user-guide/api-map.qmd
+            - user-guide/api-engine-config.qmd
+            - user-guide/api-errors.qmd
+            - user-guide/api-serving-structured.qmd
+            - user-guide/api-parallel.qmd
+            - user-guide/api-topology-limits.qmd
+            - user-guide/api-diagnostics-compat.qmd
+            - user-guide/api-telemetry.qmd
+            - user-guide/api-cuda-nccl-communication.qmd
+            - user-guide/api-benchmarks.qmd
+            - user-guide/module-index.qmd
+  page-footer:
+    left: "Stokastisk is independent open-source software, not affiliated with vLLM, NVIDIA, Kaggle or Google. Apache-2.0."
+    right:
+      - {text: "Hugging Face", href: "https://huggingface.co/waqasm86/stokastisk"}
+      - {text: "License", href: license.qmd}
+      - {text: "Security", href: development/security.qmd}
+      - {text: "llms.txt", href: "https://stokastisk-ai.github.io/llms.txt"}
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [darkly, styles/dark.scss]
+    respect-user-color-scheme: true
+    toc: true
+    code-copy: true
+    code-overflow: scroll
+    highlight-style: github
+    lang: en

@@ -1,0 +1,21 @@
+---
+title: "GPU monitoring, vLLM metrics and benchmarks"
+description: "What the console shows for GPUs and vLLM, how fresh it is, and how missing measurements are treated."
+---
+
+## GPU telemetry
+
+Sampled with NVML in the Kaggle session and uploaded in batches about every 30 s: device name and index, utilisation, memory used and total, temperature, power and limit, SM and memory clocks, PCIe receive and transmit.
+
+* A counter the device or driver does not report is shown as **N/A**, never as zero.
+* A sample is labelled live up to 45 s old and stale after 120 s. Charts of old ranges are history, not live readings.
+* *Assigned* GPUs are the ones the connector declared for the model server; other detected GPUs are listed separately.
+* Runtime precision (dtype) is not currently reported to the console.
+
+## vLLM metrics
+
+Requests running and waiting, KV-cache use, token counters and latency come from the server's `/metrics`. Token counts per job are shown only when the server returned consistent per-request usage; stream chunks are not tokens.
+
+## Runs and benchmarks
+
+Runs group one connector session. Published benchmark numbers come only from [evidence records](../evidence/candidate-7rc1.qmd), not from live dashboards.

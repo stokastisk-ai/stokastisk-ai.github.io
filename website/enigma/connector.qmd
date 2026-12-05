@@ -1,0 +1,15 @@
+---
+title: "The Enigma connector"
+description: "The Python connector that registers a Kaggle runtime, uploads telemetry, claims jobs and streams answers from the local Stokastisk server."
+---
+
+The connector uses only public Stokastisk APIs: `ServerProcess`, `serving.stream_chat` and the server's `/metrics`. It never imports vLLM or torch.
+
+| Duty | Cadence |
+|---|---|
+| Heartbeat | 60 s |
+| Telemetry batch | 30 s |
+| Job claim poll | 3 s busy, 15 s idle |
+| Stream flush | 1 s |
+
+On a clean stop it marks its run `ended`, stops the server it started and releases the GPUs. It does not manage runtimes other than its own. The notebooks pin an exact connector commit.

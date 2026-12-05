@@ -1,0 +1,17 @@
+---
+title: "Authentication, Security Rules and tenant isolation"
+description: "The Enigma security model on Firebase: deny by default, workspace roles, scoped runtime identities, job integrity, and the limits of what rules can prove."
+---
+
+* **Deny by default.** Signing in grants nothing without a verified email, an active profile and a workspace role.
+* **Tenant isolation.** Every workspace path checks membership; cross-workspace reads and writes are denied and tested in the emulator.
+* **Runtime scope.** A runtime identity reaches only its runtime, runs, jobs, telemetry and diagnostics; it cannot read chat history. Revocation and expiry are checked on every request.
+* **Job integrity.** Idempotent submission, fenced leases, ordered immutable events, immutable terminal states.
+* **No admin credential in Kaggle.** The web configuration in the browser bundle is public metadata, not a secret.
+
+## Limits
+
+* The runtime both produces an answer and declares its hash; a holder of a runtime credential is trusted to run the real model.
+* Conversation and audit documents are not rate limited by rules.
+* App Check is not enforced.
+* The hosting Content-Security-Policy still allows inline scripts, which a static Next.js export requires.

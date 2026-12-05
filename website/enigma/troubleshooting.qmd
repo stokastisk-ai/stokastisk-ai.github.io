@@ -1,0 +1,14 @@
+---
+title: "Enigma troubleshooting"
+description: "Common Enigma problems: offline runtimes, runtimes in another project, quota exhaustion, missing indexes and rejected prompts."
+---
+
+| Symptom | Check |
+|---|---|
+| Runtime *Never connected* | the Kaggle Secret holds this runtime's credential; the notebook reached the registration cell |
+| Banner: runtime online in another project | switch with the button; runtime names are not unique, ids are |
+| Runtime *Offline* | the Kaggle session ended; start a new one |
+| Prompt rejected | runtime not online or stale, daily limit, 2 s gap, or prompt over the context budget |
+| "Free daily quota used up" | Firebase Spark quota; writes resume at 00:00 Pacific. Billing is never enabled as a workaround |
+| "Query requires an index" | an index is missing or still building; see [Firebase operations](../firebase/operations.qmd) |
+| GPU shows N/A | the driver does not report that counter |

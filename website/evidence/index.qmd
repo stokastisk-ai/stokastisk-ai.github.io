@@ -1,0 +1,21 @@
+---
+title: "Evidence policy and capability matrix"
+description: "How claims on this site are labelled, and the machine-readable matrix of what passed, failed, is blocked or was never tested."
+---
+
+Every status below is generated from [`data/capabilities.json`](../data/capabilities.json).
+
+| State | Meaning |
+|---|---|
+| PASS | executed successfully on the named artifact and hardware |
+| FAIL | executed and failed |
+| BLOCKED | cannot run for a stated reason |
+| NOT_TESTED | never executed; no claim |
+| EXPERIMENTAL | works in the stated test but is not supported |
+| HISTORICAL | evidence from an earlier build or session |
+
+A CPU test, compilation or mock never makes a GPU row PASS.
+
+## Capability matrix
+
+{{< include _matrix.md >}}

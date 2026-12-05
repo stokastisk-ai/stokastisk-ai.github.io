@@ -1,9 +1,8 @@
 name: docs
-# Builds the Stokastisk documentation with Great Docs + Quarto from an IMMUTABLE SDK revision
-# (SOURCE.lock.json) and deploys only the generated static site with the official GitHub Pages actions.
-# Pull requests build and validate but never deploy. Deployment runs only from the repository
-# named stokastisk-ai.github.io, because the canonical URL in website/great-docs.yml is https://stokastisk-ai.github.io/.
-# This workflow never touches the SDK repository, its gh-pages branch or the /stokastisk/simple/ package index.
+# Native Quarto website built from an IMMUTABLE SDK revision (SOURCE.lock.json) and deployed with the official GitHub Pages actions.
+# Pull requests build, validate and keep a preview artifact; they never deploy and receive no secrets or write permissions.
+# Deployment: only from main of the repository named stokastisk-ai.github.io. The SDK repository's gh-pages branch and its
+# /stokastisk/simple/ package index are never touched.
 on:
   push:
     branches: [main]
@@ -14,13 +13,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,27 +30,28 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
         with:
           version: 1.11.9
-      - name: Install the documentation toolchain (plain pip, no venv, no Ruff, no vLLM/torch/CUDA)
-        run: python3.13 -m pip install --no-cache-dir -r requirements-docs.txt
-      - name: Build, post-process and validate
-        run: scripts/build_site.sh --validate
-      - name: Upload reports
-        if: always()
+      - run: python3.13 -m pip install --no-cache-dir -r requirements-docs.txt
+      - name: Render
+        run: python3.13 scripts/build_site.py
+      - name: Validate pages, links, redirects, data and secrets
+        run: python3.13 scripts/check_site.py
+      - name: External links (rate limited, informational)
+        run: python3.13 scripts/check_site.py --external
+        continue-on-error: true
+      - name: Preview artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: docs-reports
-          path: reports/
-          if-no-files-found: ignore
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: github.event_name != 'pull_request'
+          name: site-preview
+          path: _site
+          retention-days: 14
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: _site
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && github.repository == 'stokastisk-ai/stokastisk-ai.github.io'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'stokastisk-ai/stokastisk-ai.github.io'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
