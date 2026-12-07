@@ -86,6 +86,7 @@ website:
             - user-guide/kaggle-examples.qmd
             - evidence/index.qmd
             - evidence/candidate-7rc1.qmd
+            - evidence/reruns-2026-12-06.qmd
             - user-guide/feature-matrix.qmd
             - user-guide/release-verification.qmd
             - user-guide/production-limitations.qmd

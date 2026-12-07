@@ -26,7 +26,7 @@ Everything else is untested, experimental or unsupported and is labelled so. "Pr
 | PP=2 | Kaggle-tested, **experimental** (also 3B and Coder-7B) |
 | `ReplicaPool` worker-failure recovery | CPU-tested with fake workers only |
 | Flash-free tree | Kaggle-tested: no Flash backend or library in any process |
-| One-line install | Kaggle-tested for build 3; for build 5, the command was verified by downloading the published file and checking its hash, not by a Kaggle run |
+| One-line install | Kaggle-tested for builds 3 and 5 |
 | `models` dependency profile | implemented, not exercised |
 | Prefix caching, chunked prefill, CUDA graphs, custom all-reduce, LoRA, multimodal, speculative decoding | **unknown**: never run |
 | SageMaker `/ping`, `/invocations` | not exercised, not claimed |
@@ -41,7 +41,7 @@ Everything else is untested, experimental or unsupported and is labelled so. "Pr
 5. Only the three models above were run. Other checkpoints, including other `Qwen2ForCausalLM` models, report `UNKNOWN_REQUIRES_EVIDENCE`. The 7B run leaves little GPU memory.
 6. The observability exporters conflict with Kaggle's protobuf 7.x and are unsupported.
 7. `--extra-index-url` (the optional convenience index) also searches PyPI; the recommended command does not.
-8. Builds 4 and 5 have not been executed on a GPU. If a defect existed in a path they share with build 3, it would be in all of them.
+8. Build 5 has run on a GPU only with Qwen2.5-0.5B-Instruct TP=1. Its multi-GPU layouts rest on build 3 evidence; if a defect existed in a path they share, it would be in both.
 9. TP=2, PP=2 and replicas are slower than TP=1 for a model that fits one T4. No throughput figure is promised.
 10. Python 3.13 only; Kaggle's dual T4 image only. Other GPUs (including L4/SM89) are not implemented.
 

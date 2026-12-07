@@ -52,7 +52,7 @@ flowchart LR
 
 | Artifact | Status |
 |---|---|
-| Wheel `0.1.0` build 5 | **Stable** install target. Its GPU evidence is inherited from build 3; Gemma 3 does not start on it. |
-| Candidate `0.1.0-7rc1` | **Experimental**, unpublished. Gemma 3 1B IT ran in FP32 on 2 × T4 on 2026-12-04. |
+| Wheel `0.1.0` build 5 | **Stable** install target. Qwen2.5-0.5B TP=1 ran on it on 2 × T4; its multi-GPU evidence is inherited from build 3. Gemma 3 does not start on it. |
+| Candidate `0.1.0-7rc1` | **Experimental**, unpublished. Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) passed on 2 × T4 on 2026-12-06. |
 
-See the [capability matrix](evidence/index.qmd) and [measured benchmarks](evidence/candidate-7rc1.qmd). Stokastisk does not support arbitrary models or GPUs.
+See the [capability matrix](evidence/index.qmd) and [measured benchmarks](evidence/candidate-7rc1.qmd), including the [2026-12-06 runs](evidence/reruns-2026-12-06.qmd). Stokastisk does not support arbitrary models or GPUs.
