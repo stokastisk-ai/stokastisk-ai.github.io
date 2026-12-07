@@ -3,19 +3,37 @@ title: "GPU monitoring, vLLM metrics and benchmarks"
 description: "What the console shows for GPUs and vLLM, how fresh it is, and how missing measurements are treated."
 ---
 
-## GPU telemetry
+The connector samples NVML and the local server's `/metrics` inside the Kaggle session and uploads batches about every 30 s.
 
-Sampled with NVML in the Kaggle session and uploaded in batches about every 30 s: device name and index, utilisation, memory used and total, temperature, power and limit, SM and memory clocks, PCIe receive and transmit.
+## Where each number comes from
 
-* A counter the device or driver does not report is shown as **N/A**, never as zero.
-* A sample is labelled live up to 45 s old and stale after 120 s. Charts of old ranges are history, not live readings.
-* *Assigned* GPUs are the ones the connector declared for the model server; other detected GPUs are listed separately.
-* Runtime precision (dtype) is not currently reported to the console.
+| Number | Kind | Source |
+|---|---|---|
+| GPU utilisation, memory-controller activity | measured | NVML |
+| GPU memory used and total, temperature, power and limit, clocks, PCIe traffic | measured | NVML; the console shows memory as used of total |
+| Running and waiting requests, KV-cache use, preemptions | measured | vLLM `/metrics` |
+| Prompt and generation token totals | measured | vLLM counters |
+| Tokens per second | **derived** | counter difference between two samples; a counter reset is detected, not subtracted |
+| TTFT, end-to-end and inter-token p50/p95 on dashboards | **derived** | interpolated from vLLM histograms |
+| TTFT and total time of one Playground job | measured | the connector's clock around the streamed request |
+| Prompt and completion tokens of one job | reported | the server's stream usage; otherwise "not reported". Stream chunks are not tokens |
+| Runtime heartbeat | measured | written by the connector every 60 s |
+| Runtime state | **derived** | heartbeat age and run status ([states](runtimes.qmd)) |
+| TP, PP, assigned GPUs | **declared** | stated by the connector; not detected from the engine |
+| Runtime precision (dtype), truncation reason of a reply | unavailable | not reported |
 
-## vLLM metrics
+## Missing, stale and old data
 
-Requests running and waiting, KV-cache use, token counters and latency come from the server's `/metrics`. Token counts per job are shown only when the server returned consistent per-request usage; stream chunks are not tokens.
+* A value the device or server does not report is shown as **N/A**, never as zero.
+* A sample is labelled live up to 45 s old and stale after 120 s. A heartbeat is judged separately.
+* Charts of past ranges are history, not live readings.
+* If the notebook loses Internet or the session ends without a clean stop, uploads stop, the run is never closed, and the runtime is shown Stale and then Disconnected.
+* Data from a `mock` runtime is labelled **Synthetic**. The production inference path uses no synthetic data.
 
-## Runs and benchmarks
+## Software identity
 
-Runs group one connector session. Published benchmark numbers come only from [evidence records](../evidence/candidate-7rc1.qmd), not from live dashboards.
+At registration the connector reports, when it can establish them: Stokastisk version, wheel build tag (from the installed `WHEEL` file), wheel SHA-256 (from pip's `direct_url.json`, URL installs only), vLLM version, Python version, GPU inventory, TP/PP layout and its runtime identity. A missing field is omitted, not guessed.
+
+**This is self-reported information, not cryptographic attestation.** Whoever holds a runtime key can report anything.
+
+Published benchmark numbers come only from [evidence records](../evidence/candidate-7rc1.qmd), not from live dashboards.

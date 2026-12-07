@@ -9,9 +9,18 @@ description: "The Enigma security model on Firebase: deny by default, workspace 
 * **Job integrity.** Idempotent submission, fenced leases, ordered immutable events, immutable terminal states.
 * **No admin credential in Kaggle.** The web configuration in the browser bundle is public metadata, not a secret.
 
+## What this rests on
+
+Statements here come from reading the rules source. Emulator tests ran in CI at earlier commits. The currently deployed rules were not re-verified for this page.
+
+## Data
+
+Prompts, replies and streamed chunks are stored in Firestore, readable by workspace members and by the project administrator. They are not end-to-end encrypted and are not deleted automatically. Do not send sensitive data.
+
 ## Limits
 
 * The runtime both produces an answer and declares its hash; a holder of a runtime credential is trusted to run the real model.
-* Conversation and audit documents are not rate limited by rules.
+* Conversation, audit, telemetry and diagnostic writes are not rate limited by rules. The daily quota is shared by the whole project, so one account can exhaust it for everyone.
+* Disabling a user does not revoke the runtime keys they created; those must be revoked separately.
 * App Check is not enforced.
 * The hosting Content-Security-Policy still allows inline scripts, which a static Next.js export requires.

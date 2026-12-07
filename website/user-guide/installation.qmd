@@ -20,14 +20,41 @@ Stokastisk is an independent, open-source Python SDK. It targets one runtime: **
 !python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
-pip downloads the 38 MB wheel (`38,057,515` bytes) from the Hugging Face CDN, **refuses it unless its SHA256 matches**, and installs 19 pinned dependencies from PyPI. Kaggle's own PyTorch, Triton and transformers are not replaced.
+pip downloads the wheel (38,057,907 bytes) from the Hugging Face CDN, **refuses it unless its SHA256 matches**, and installs the pinned dependencies from PyPI.
+
+pip may change a preinstalled package to satisfy a pin. On the Kaggle image of the recorded runs it moved `pydantic-settings` 2.16.3 → 2.16.2 (2.16.3 is a security release, so decide deliberately) and left PyTorch, Triton and transformers unchanged. Another image could differ: add `--dry-run` first to see what would change.
 
 Prefix the command with `!` in a Kaggle shell cell; in a terminal drop the `!`.
 
 ::: {.callout-note}
 ## Which build is this?
-The project version is always `0.1.0`. The number after it in the file name (`-7-`) is the wheel **build tag**. Build 7 is the only published build. It has not itself been run on Kaggle; its equivalent `7rc1`, which differs only in the build tag and file manifest, has. See [Release verification](release-verification.qmd). If an older build is already installed, add `--force-reinstall --no-deps`.
+Build 7 is the **current recommended release**. The project version is `0.1.0` for every build, so the version alone cannot identify it; the build tag (`-7-` in the file name) does. The published build 7 file has not been run on a GPU; its runtime equivalent `7rc1` (differs only in `WHEEL` and `RECORD`) has. See [Release verification](release-verification.qmd).
 :::
+
+## Confirm that build 7 is installed
+
+```python
+import importlib.metadata as md, json
+
+dist = md.distribution("stokastisk")
+print([line for line in dist.read_text("WHEEL").splitlines() if line.startswith("Build:")])   # ['Build: 7']
+raw = dist.read_text("direct_url.json")
+print(json.loads(raw)["archive_info"] if raw else "no direct_url.json hash (installed from an index)")
+```
+
+`direct_url.json` is written by pip for URL installs and records the SHA-256 it checked. An index install has none.
+
+## Upgrade from an older build
+
+Because every build is version `0.1.0`, pip can treat an older build as already satisfying the requirement. Replace it explicitly:
+
+```bash
+!python -m pip install --force-reinstall --no-deps --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
+```
+
+`--no-deps` is right only when an earlier Stokastisk build already installed the dependencies (build 7 pins the same ones as build 5). On a fresh session use the first command without these two options.
+
+**Restart the kernel** if `stokastisk` or `vllm` was already imported: Python keeps the old modules loaded. Then run the check above.
 
 ## Alternative: the package index
 
@@ -35,7 +62,7 @@ The project version is always `0.1.0`. The number after it in the file name (`-7
 !pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/
 ```
 
-The index lists the same build-7 file with the same SHA256. It is a convenience: `--extra-index-url` makes pip consider PyPI as well, so a different project named `stokastisk` published on PyPI could in principle be chosen. The name is unregistered on PyPI today; the pinned command above removes the question.
+The index lists the same build 7 file with the same SHA256. It is a secondary option: `--extra-index-url` makes pip consider PyPI as well, so a different project named `stokastisk` published on PyPI could in principle be chosen. The name is unregistered on PyPI today; the pinned command above removes the question.
 
 ## Verify the installation
 
@@ -49,9 +76,9 @@ print(json.dumps(stokastisk.prohibited_report(), indent=1))  # "clean": true
 
 `clean: true` means no FlashAttention, FlashInfer or FlashMLA code is present in the install. `stokastisk.report()` prints a non-raising summary of Python, torch, CUDA, GPUs and native extensions and is safe on a CPU-only machine.
 
-## Reinstall and uninstall
+## Uninstall
 
-Use `--force-reinstall --no-deps` with the same pinned command to reinstall cleanly. Remove with `pip uninstall stokastisk`.
+`pip uninstall stokastisk`.
 
 ## What gets installed
 
@@ -65,8 +92,18 @@ Use `--force-reinstall --no-deps` with the same pinned command to reinstall clea
 
 | Symptom | Likely cause |
 |---|---|
-| `No matching distribution` / `is not a supported wheel` | notebook is not Python 3.13, or Internet is OFF |
+| `No matching distribution` / `is not a supported wheel` | not CPython 3.13 on Linux x86-64, or Internet is OFF |
 | `THESE PACKAGES DO NOT MATCH THE HASHES` | the downloaded file is not the one the command names; do not use it |
-| pip wants to change torch or transformers | should not happen; report it with the complete `pip install` log |
+| `Build:` shows another number | an older build is still installed; use the upgrade command and restart the kernel |
+| pip wants to change PyTorch or Triton | not seen in the recorded runs; stop and compare your image with the target below |
+
+To compare the environment with the build target (Python 3.13, PyTorch 2.11.0+cu130, CUDA 13.0, Triton 3.6.0, two Tesla T4):
+
+```python
+import sys, torch, triton, stokastisk
+print(sys.version, torch.__version__, torch.version.cuda, triton.__version__)
+print(stokastisk.report())            # never raises
+stokastisk.validate_environment()     # raises on a mismatch
+```
 
 More in [Errors and troubleshooting](errors-troubleshooting.qmd). Next: [Quickstart](quickstart.qmd).

@@ -5,14 +5,34 @@ description: "Which exact checkpoints ran on Stokastisk with Kaggle dual T4, in 
 
 **Checkpoint precision** is how weights are stored. **Runtime precision** is what the engine computed with. Only exact checkpoints listed here were run.
 
-| Model | Checkpoint | Runtime | Wheel | State |
-|---|---|---|---|---|
-| Qwen2.5-0.5B-Instruct and 3B-Instruct (TP=1, TP=2, PP=2) | BF16 | FP16 | 7rc1 | PASS: 2026-12-06 |
-| Qwen2.5-Coder-7B-Instruct (TP=2, PP=2) | BF16 | FP16 | 7rc1 | PASS: 2026-12-06 |
-| google/gemma-3-1b-it (TP=1, TP=2, PP=2) | BF16 | FP32 | 7rc1 | PASS: 2026-12-04 and 2026-12-06 (PP is experimental) |
-| google/gemma-3-1b-it | BF16 | FP16 | any | BLOCKED: engine refuses |
-| Qwen2.5-0.5B-Instruct (replicas) | BF16 | FP16 | build 3 | HISTORICAL |
+## Executed on `7rc1`, the runtime equivalent of build 7
 
-`7rc1` differs from the published **build 7** only in the build tag and file manifest. Build 7's own bytes have not been run on Kaggle.
+| Model | Layout | Precision | Offline | Serving | Streaming | Structured output | Telemetry and Playground | Status |
+|---|---|---|---|---|---|---|---|---|
+| `Qwen/Qwen2.5-0.5B-Instruct` | TP=1, PP=1 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | PASS |
+| `Qwen/Qwen2.5-0.5B-Instruct` | TP=2, PP=1 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | PASS |
+| `Qwen/Qwen2.5-0.5B-Instruct` | TP=1, PP=2 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | EXPERIMENTAL |
+| `Qwen/Qwen2.5-3B-Instruct` | TP=1, PP=1 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | PASS |
+| `Qwen/Qwen2.5-3B-Instruct` | TP=2, PP=1 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | PASS |
+| `Qwen/Qwen2.5-3B-Instruct` | TP=1, PP=2 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | EXPERIMENTAL |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` | TP=1, PP=1 | FP16 | NOT_RECORDED | BLOCKED | BLOCKED | BLOCKED | NOT_RECORDED | BLOCKED_INSUFFICIENT_MEMORY |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` | TP=2, PP=1 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | PASS |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` | TP=1, PP=2 | FP16 | NOT_RECORDED | PASS | PASS | PASS | NOT_RECORDED | EXPERIMENTAL |
+| `google/gemma-3-1b-it` | TP=1, PP=1 | FP32 | PASS | PASS | PASS | NOT_TESTED | PASS | PASS |
+| `google/gemma-3-1b-it` | TP=2, PP=1 | FP32 | PASS | PASS | PASS | NOT_TESTED | PASS | PASS |
+| `google/gemma-3-1b-it` | TP=1, PP=2 | FP32 | PASS | PASS | PASS | NOT_TESTED | PASS | EXPERIMENTAL |
+
+`NOT_RECORDED`: no verdict for that API exists for this artifact and model. `NOT_TESTED`: not tried. `BLOCKED`: does not fit one T4.
+**The published build 7 file itself was not run on a GPU.** `7rc1` differs from it only in `WHEEL` and `RECORD`.
+
+Qwen2.5 ran in FP16 at `gpu_memory_utilization` 0.88; Gemma 3 in FP32 at 0.65; all at `max_model_len` 2048. Exact blocks and revisions: [Configuration](../user-guide/configuration.qmd#verified-model-configurations). A machine-readable copy is `docs/compatibility-matrix.json` in the [SDK repository](https://github.com/stokastisk-ai/stokastisk).
+
+## Historical, older builds
+
+Build 3 ran offline generation for the three Qwen2.5 checkpoints (including two replicas for 0.5B) and the server and structured output for 0.5B at TP=1. Build 5 ran Qwen2.5-0.5B TP=1 with the Enigma Playground on 2026-12-03. These are not repeats on build 7.
+
+## `check_model()` is older than this page
+
+The registry inside the build 7 wheel records only the build 3 runs. `check_model` therefore answers `UNKNOWN_REQUIRES_EVIDENCE` for Gemma 3 and lists older modes for Qwen2.5. That means "not in the embedded registry", not "unsupported".
 
 No claim is made for other Gemma or Qwen sizes, quantized checkpoints or other families. Gemma requires accepting its licence on Hugging Face and an `HF_TOKEN` Kaggle Secret.
