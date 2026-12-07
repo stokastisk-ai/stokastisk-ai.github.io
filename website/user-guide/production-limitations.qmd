@@ -6,15 +6,13 @@ guide-section: "Evidence and limits"
 
 ## Verdict and scope
 
-The project's own assessment is **production-ready for Kaggle 2 × Tesla T4, within the verified scope**. "Verified scope" means:
+Stokastisk is **intended for production use only within this narrow scope**, with the limitations below. It carries no SLA.
 
-* the three models and modes in the [verified models table](diagnostics-compatibility.qmd#the-verified-models),
-* FP16 and `max_model_len` 2048,
-* the features marked Kaggle-tested in the [feature matrix](feature-matrix.qmd).
+* Kaggle notebooks with two Tesla T4, Internet ON.
+* The configurations in the [compatibility matrix](../models/index.qmd), at `max_model_len` 2048.
+* Evidence comes from `7rc1`, the runtime equivalent of build 7. The published build 7 file has not itself run on a GPU.
 
-Everything else is untested, experimental or unsupported and is labelled so. "Production" here means the Kaggle notebook environment; no other platform is claimed.
-
-## Feature labels
+## Feature labels (build 3 evidence unless stated)
 
 | Feature | Label |
 |---|---|
@@ -26,7 +24,7 @@ Everything else is untested, experimental or unsupported and is labelled so. "Pr
 | PP=2 | Kaggle-tested, **experimental** (also 3B and Coder-7B) |
 | `ReplicaPool` worker-failure recovery | CPU-tested with fake workers only |
 | Flash-free tree | Kaggle-tested: no Flash backend or library in any process |
-| One-line install | Kaggle-tested for builds 3 and 5 |
+| One-line install | Kaggle-tested for builds 3 and 5; not run for build 7 |
 | `models` dependency profile | implemented, not exercised |
 | Prefix caching, chunked prefill, CUDA graphs, custom all-reduce, LoRA, multimodal, speculative decoding | **unknown**: never run |
 | SageMaker `/ping`, `/invocations` | not exercised, not claimed |
@@ -38,7 +36,7 @@ Everything else is untested, experimental or unsupported and is labelled so. "Pr
 2. xgrammar 0.2.3 is older than the 0.2.5.post1 vLLM was developed against; it is inside vLLM's declared range and JSON-schema constrained decoding was Kaggle-tested. A grammar cannot make a model stop: bound open-ended schema fields.
 3. Offline generation cannot be cancelled: `timeout=` raises, the request runs on and later calls wait for it.
 4. `ReplicaPool` workers are non-daemon; a hard-killed parent leaves them behind (Kaggle ends the session anyway).
-5. Only the three models above were run. Other checkpoints, including other `Qwen2ForCausalLM` models, report `UNKNOWN_REQUIRES_EVIDENCE`. The 7B run leaves little GPU memory.
+5. Only the four checkpoints in the [matrix](../models/index.qmd) have recorded runs. `check_model` knows only the older build 3 runs. The 7B model does not fit one T4.
 6. The observability exporters conflict with Kaggle's protobuf 7.x and are unsupported.
 7. `--extra-index-url` (the optional convenience index) also searches PyPI; the recommended command does not.
 8. Build 7's own bytes have not run on a GPU. The runs behind it used `7rc1`, which differs only in the build tag and file manifest.

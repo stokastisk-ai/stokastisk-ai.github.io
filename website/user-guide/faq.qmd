@@ -18,11 +18,11 @@ Kaggle's T4s are compute capability 7.5. This SDK ships a vLLM tree in which onl
 
 ## Which hardware and software are supported?
 
-Kaggle notebooks with 2 × Tesla T4, Python 3.13, PyTorch 2.11.0+cu130, Triton 3.6.0 and CUDA 13.0, FP16. Not supported: bfloat16, FlashAttention, FlashInfer, FlashMLA, native FP8/FP4, L4/SM89, Mistral-family models, OpenTelemetry exporters, and calling `vllm.LLM` or `vllm serve` directly.
+Kaggle notebooks with 2 × Tesla T4, Python 3.13, PyTorch 2.11.0+cu130, Triton 3.6.0 and CUDA 13.0; FP16 for Qwen2.5 and FP32 for Gemma 3. Not supported: bfloat16, FlashAttention, FlashInfer, FlashMLA, native FP8/FP4, L4/SM89, Mistral-family models, OpenTelemetry exporters, and calling `vllm.LLM` or `vllm serve` directly.
 
 ## Which models work?
 
-Exactly three checkpoints were run on Kaggle: Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-3B-Instruct and Qwen/Qwen2.5-Coder-7B-Instruct, in the modes listed under [Diagnostics](diagnostics-compatibility.qmd#the-verified-models). Anything else reports `UNKNOWN_REQUIRES_EVIDENCE`: unproven, not forbidden.
+Four checkpoints have recorded runs on Kaggle: Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-Coder-7B-Instruct (FP16) and google/gemma-3-1b-it (FP32), on `7rc1`, the runtime equivalent of build 7. Layouts and per-API verdicts: [compatibility matrix](../models/index.qmd). Anything else is unproven, not forbidden.
 
 ## Is two GPUs faster than one?
 

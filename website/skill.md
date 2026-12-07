@@ -22,6 +22,6 @@ with LLM("Qwen/Qwen2.5-0.5B-Instruct", config=StokastiskConfig(max_model_len=204
     print(llm.complete("The capital of France is", max_tokens=16))
 ```
 
-Rules: keep `TRITON_ATTN`; do not claim support for other GPUs or untested models; install only build 7; Gemma 3 needs `float32`.
+Rules: keep `TRITON_ATTN`; do not claim support for other GPUs or untested models; install build 7, the current recommended release; Gemma 3 needs `float32`.
 
 Documentation index: https://stokastisk-ai.github.io/llms.txt

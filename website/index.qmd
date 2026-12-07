@@ -52,6 +52,6 @@ flowchart LR
 
 | Artifact | Status |
 |---|---|
-| Wheel `0.1.0` build 7 | **The only published build.** Its tested equivalent `7rc1` (differs only in build tag and file manifest) passed Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) on 2 × T4 on 2026-12-06. Build 7's own bytes have not been run on Kaggle. |
+| Wheel `0.1.0` build 7 | **Current recommended release.** Its runtime equivalent `7rc1` (differs only in build tag and file manifest) passed Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) on 2 × T4 on 2026-12-06. Build 7's own bytes have not been run on Kaggle. |
 
 See the [capability matrix](evidence/index.qmd) and [measured benchmarks](evidence/candidate-7rc1.qmd), including the [2026-12-06 runs](evidence/reruns-2026-12-06.qmd). Stokastisk does not support arbitrary models or GPUs.

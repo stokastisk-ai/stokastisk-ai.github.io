@@ -33,6 +33,11 @@ Keys: `distributions`, `modules`, `files`, `native_hits`, `binaries` and `clean`
 
 ## Is my model supported? `check_model`
 
+::: {.callout-important}
+## Its registry is older than the release
+Inside the build 7 wheel it records only the **build 3** runs. It answers `UNKNOWN_REQUIRES_EVIDENCE` for Gemma 3 although Gemma 3 ran in FP32 on the equivalent `7rc1`. Unknown means "not in the embedded registry", not "inference unsupported". The newer external record is the [compatibility matrix](../models/index.qmd).
+:::
+
 ```python
 r = stokastisk.check_model("Qwen/Qwen2.5-Coder-7B-Instruct", mode="TP=2")
 print(r["status"], r["model_status"], r["architecture_status"], r["tested_modes"], r["mode_status"])
@@ -50,7 +55,7 @@ print(r["status"], r["model_status"], r["architecture_status"], r["tested_modes"
 
 An architecture being present in vLLM, or another checkpoint of it having been run, is **never** treated as evidence for your checkpoint.
 
-### The verified models
+### The models in the embedded registry
 
 | Model id | Modes run | Evidence |
 |---|---|---|

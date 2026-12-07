@@ -15,6 +15,6 @@ Notebooks are generated in the Enigma repository and copied unchanged into `stok
 | 06 Gemma 3 Playground and live health | acceptance, one layout at a time | both | finite | PASS 2026-12-06 |
 | 07 interactive Playground | manual use, one layout at a time | both | timed interactive | PASS 2026-12-06 |
 
-All current notebooks install wheel build 7. The results above were produced by earlier notebook revisions on build 5 (01–03) or `7rc1` (04–07); the build-7 revisions have not been run.
+New users do not need these diagnostic notebooks: follow [Getting started](../getting-started/index.qmd). All current notebooks install wheel build 7. The results above were produced by earlier notebook revisions on build 5 (01–03) or `7rc1` (04–07); the build-7 revisions have not been run.
 
 No notebook needs a variable edited between layouts (05–07). Results are listed in [2026-12-06 runs](../evidence/reruns-2026-12-06.qmd). Secrets are `ENIGMA_RUNTIME_TOKEN` and `HF_TOKEN`. Download the evidence ZIP before ending a session. FAIL, BLOCKED, SKIPPED and NOT_TESTED are different results.

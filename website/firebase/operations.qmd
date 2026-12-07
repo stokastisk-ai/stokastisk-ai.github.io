@@ -20,3 +20,18 @@ Roll back by deploying the previous reviewed revision of `firestore.rules`.
 ## Hosting
 
 Deployed from the Enigma repository, from `main` only, after tests pass. Roll back to the previous release in the Firebase console (Hosting → release history).
+
+## Running within the free plan
+
+Daily limits are shared by the project: 50,000 reads, 20,000 writes, 20,000 deletes, and 1 GiB stored. A connector writes a heartbeat every 60 s and a telemetry batch every 30 s and polls for jobs every 3 s (busy) or 15 s (idle). A 12-hour session is estimated at about 720 heartbeat writes, 1,440 telemetry writes and 3,000 to 14,000 reads. These are estimates; the Firebase usage page is authoritative.
+
+| Situation | Behaviour |
+|---|---|
+| Quota exhausted | writes fail until the daily reset; the console says so |
+| Old data | not removed automatically; the owner runs `scripts/firebase_admin.py prune` (dry run by default) |
+| Runtime stops heartbeating | shown Stale after 150 s and offline or Disconnected after 600 s |
+| Connection lost during a job | the lease runs out (at most 120 s); the job is retried once or fails, and expires 10 minutes after creation |
+| Runtime key | expires after at most 90 days and can be revoked at once |
+| Kaggle session ends | the runtime and its server are gone; start again with the same or a new key |
+
+No capacity or availability level is promised.

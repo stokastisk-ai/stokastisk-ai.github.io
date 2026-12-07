@@ -19,14 +19,68 @@ Other GPUs and platforms are not supported.
 !python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
-pip refuses the file unless its SHA-256 matches. Build 7 is 38,057,907 bytes. Installing it downgrades `pydantic-settings` 2.16.3 → 2.16.2 because the wheel pins it; 2.16.3 is a security release, so use disposable sessions or decide deliberately.
+pip refuses the file unless its SHA-256 matches. Build 7 is 38,057,907 bytes. On the Kaggle image of the recorded runs it downgraded `pydantic-settings` 2.16.3 → 2.16.2 because the wheel pins it; 2.16.3 is a security release, so decide deliberately.
 
-## First inference
+## First inference without Enigma
 
-Continue with the [Quickstart](../user-guide/quickstart.qmd); details are in [Installation](../user-guide/installation.qmd) and [Release verification](../user-guide/release-verification.qmd).
+Continue with the [Quickstart](../user-guide/quickstart.qmd); details are in [Installation](../user-guide/installation.qmd) and [Configuration](../user-guide/configuration.qmd).
 
-## Connect to Enigma (optional)
+## With the Enigma console: from account to shutdown
 
-1. Sign up at [the console](https://engima-60fb0.web.app/sign-up), create a runtime and copy its credential once.
-2. Store it as the Kaggle Secret `ENIGMA_RUNTIME_TOKEN`. Never paste it into a cell.
-3. Run an Enigma notebook from [Kaggle](../kaggle/index.qmd).
+You do not need to run the internal diagnostic notebooks. The cells below are assembled from the code of the executed notebooks; **this exact sequence has not been run**.
+
+1. **Account.** Sign up at [the console](https://engima-60fb0.web.app/sign-up) with email, Google or GitHub, and verify the email address.
+2. **Workspace.** Onboarding creates your workspace and its default project.
+3. **Runtime identity.** Under *Runtimes*, create a runtime and copy its key (`efb1.…`). It is shown once.
+4. **Kaggle Secrets.** Store it as `ENIGMA_RUNTIME_TOKEN`. For Gemma 3 also store `HF_TOKEN`. Never paste either into a cell.
+5. **Session.** Accelerator *GPU T4 × 2*, Internet ON.
+6. **Install** build 7 with the command above.
+7. **Verify** the build: [`Build: 7`](../user-guide/installation.qmd#confirm-that-build-7-is-installed).
+8. **Choose a configuration** from the [verified blocks](../user-guide/configuration.qmd#verified-model-configurations). The example uses Qwen2.5-0.5B, TP=1.
+9. **Start the local server** (loopback only):
+
+```python
+import os
+for k in ("no_proxy", "NO_PROXY"):
+    os.environ[k] = ",".join(filter(None, [os.environ.get(k), "127.0.0.1,localhost,::1"]))
+
+from stokastisk import StokastiskConfig
+from stokastisk.serving import ServerProcess
+
+MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+cfg = StokastiskConfig(dtype="float16", max_model_len=2048, gpu_memory_utilization=0.88)
+server = ServerProcess(MODEL, cfg, host="127.0.0.1", port=8000, served_model_name=MODEL)
+server.start_and_wait(timeout=900)
+```
+
+10. **Start the connector** at the revision the Kaggle runs used:
+
+```python
+import subprocess, sys
+from kaggle_secrets import UserSecretsClient
+
+REV = "2b94aff33a2746e3c4b3000c28c53ff7125b4928"
+subprocess.run(["git", "clone", "-q", "https://github.com/stokastisk-ai/enigma", "/tmp/enigma"], check=True)
+subprocess.run(["git", "-C", "/tmp/enigma", "checkout", "-q", REV], check=True)
+sys.path.insert(0, "/tmp/enigma/connector")
+from enigma_connector.live import LiveConnector
+
+connector = LiveConnector("/tmp/enigma-connector", token_getter=lambda: UserSecretsClient().get_secret("ENIGMA_RUNTIME_TOKEN"),
+                          vllm_url=server.base_url, model=MODEL, tp=1, pp=1, assigned_gpus=(0,), max_model_len=2048)
+connector.start(session_s=3600)          # stops by itself after this many seconds
+print(connector.status())
+```
+
+11. **Check the runtime** is *Online* in the console. The first heartbeat and telemetry batch take up to a minute.
+12. **Open the Playground** and select this runtime.
+13. **Send a prompt.** A reply stops at *Max new tokens* (default 256, at most 512) without a truncation mark.
+14. **Metrics** are under the GPU and inference pages; see [what is measured](../enigma/monitoring.qmd).
+15. **Shut down**, connector first:
+
+```python
+from enigma_connector import serverctl
+connector.stop()
+serverctl.safe_stop(server)
+```
+
+Download anything you want to keep, then stop the Kaggle session.

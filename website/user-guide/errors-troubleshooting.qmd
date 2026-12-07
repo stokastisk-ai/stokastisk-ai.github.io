@@ -54,7 +54,7 @@ StokastiskError
 |---|---|
 | `No matching distribution` / `is not a supported wheel` | not Python 3.13, or Internet is OFF |
 | `THESE PACKAGES DO NOT MATCH THE HASHES` | the downloaded file is not the one the command names; do not use it |
-| pip wants to change torch or transformers | should not happen; report it with the full `pip install` log |
+| pip wants to change torch or transformers | not seen in the recorded runs; compare your image with the [build target](installation.qmd#common-installation-problems) |
 | Engine start fails, no GPU | accelerator is not *GPU T4 × 2* |
 | `ProhibitedBackendError` or a `ConfigurationError` mentioning Flash | a Flash backend was requested; only `TRITON_ATTN` exists |
 | `bfloat16` error | use `dtype="half"` |
@@ -64,7 +64,7 @@ StokastiskError
 | `Triton kernel JIT compilation during inference` | one-time warm-up warning on the first request; informational |
 | `unauthenticated requests to the HF Hub` | informational; add an `HF_TOKEN` Kaggle secret for faster downloads |
 | `ProcessGroupNCCL … unbatched P2P op` (PP=2) | harmless warning in the recorded runs |
-| `UNKNOWN_REQUIRES_EVIDENCE` from `check_model` | that exact model id was never run on Kaggle; not an error ([Diagnostics](diagnostics-compatibility.qmd)) |
+| `UNKNOWN_REQUIRES_EVIDENCE` from `check_model` | not in the wheel's embedded registry (build 3 runs only); not an error. Check the [compatibility matrix](../models/index.qmd) |
 | `Process manager: force killing remaining processes` at shutdown | seen after every TP=2 and PP=2 engine in the Kaggle runs; the GPUs were fully released each time |
 | `StructuredOutputError: truncated` | bound the schema fields and raise `max_tokens` |
 | `ServerStartupError` | read `e.log_excerpt` and `e.log_path`; a second server on the same port also causes this |

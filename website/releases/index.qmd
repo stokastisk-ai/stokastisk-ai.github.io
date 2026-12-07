@@ -3,9 +3,9 @@ title: "Releases, compatibility and known issues"
 description: "The current Stokastisk release (0.1.0 wheel build 7), compatibility changes, known issues and production-readiness limits."
 ---
 
-## Current release
+## Current recommended release
 
-`0.1.0` wheel build 7, 38,057,907 bytes, SHA-256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4`. It is the only published build. [GitHub release v0.1.0](https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0) · [Hugging Face](https://huggingface.co/waqasm86/stokastisk) · [Package index](https://stokastisk-ai.github.io/stokastisk/simple/) · [Release verification](../user-guide/release-verification.qmd)
+`0.1.0` wheel build 7, 38,057,907 bytes, SHA-256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4`. The older build 5 file is still downloadable from Hugging Face until it is retired; do not install it. [GitHub release v0.1.0](https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0) · [Hugging Face](https://huggingface.co/waqasm86/stokastisk) · [Package index](https://stokastisk-ai.github.io/stokastisk/simple/) · [Release verification](../user-guide/release-verification.qmd)
 
 ## What was run
 
@@ -13,7 +13,7 @@ The candidate `0.1.0-7rc1` differs from build 7 only in `WHEEL` (the build tag) 
 
 ## Compatibility changes
 
-Build 7 changes one attention source file so that Gemma 3 (FP32) fits the T4's shared memory ([details](../sdk/triton-attention.qmd)). No CUDA binary was rebuilt and no dependency pin changed. Earlier builds are withdrawn. To replace an installed older build, add `--force-reinstall --no-deps` to the install command.
+Build 7 changes one attention source file so that Gemma 3 (FP32) fits the T4's shared memory ([details](../sdk/triton-attention.qmd)). No CUDA binary was rebuilt and no dependency pin changed. Earlier builds are not supported install targets. To replace an installed older build, add `--force-reinstall --no-deps` to the install command.
 
 ## Known issues
 
