@@ -192,8 +192,8 @@ def benchmarks(root: Path, site: Path) -> None:
     cfg = m["TP1"]["benchmark"]["config"]
     body = f"""
 ::: {{.callout-warning}}
-## Experimental artifact
-These results belong to the unpublished candidate `0.1.0-7rc1`, not to stable build 5. Attempt `{d['attempt']}`; evidence archive SHA-256 `{d['archive']['sha256']}` ({d['archive']['manifest_listed']} files, manifest verified). The raw archive is not published; the [redacted record](../data/evidence/candidate-7rc1-2026-12-04.json) is.
+## Measured on the equivalent of build 7
+These results were produced by `0.1.0-7rc1`, which differs from the published build 7 only in the build tag and file manifest. Attempt `{d['attempt']}`; evidence archive SHA-256 `{d['archive']['sha256']}` ({d['archive']['manifest_listed']} files, manifest verified). The raw archive is not published; the [redacted record](../data/evidence/candidate-7rc1-2026-12-04.json) is.
 :::
 
 Platform: Kaggle, Python 3.13, 2 × Tesla T4 (SM75), CUDA 13.0, PyTorch {d['kernel_check']['torch']}, Triton {d['kernel_check']['triton']}. Model: `google/gemma-3-1b-it`, BF16 checkpoint executed in **FP32**, `TRITON_ATTN`.
@@ -223,7 +223,7 @@ Allocated GPU memory is close to the configured 0.65 limit because the KV cache 
 {chr(10).join(kernels)}
 """
     page(site / "evidence" / "candidate-7rc1.qmd", "Gemma 3 on candidate 7rc1: measured results",
-         "Kaggle dual Tesla T4 measurements of Gemma 3 1B IT in FP32 on the experimental Stokastisk 0.1.0-7rc1 candidate: kernel checks and benchmarks.", body)
+         "Kaggle dual Tesla T4 measurements of Gemma 3 1B IT in FP32 on Stokastisk 0.1.0-7rc1, the tested equivalent of wheel build 7: kernel checks and benchmarks.", body)
 
 
 def generate(root: Path, sdk: Path, site: Path, rev: str, model: dict, notes: dict) -> None:

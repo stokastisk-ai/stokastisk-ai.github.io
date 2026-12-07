@@ -17,7 +17,7 @@ Stokastisk is an independent, open-source Python SDK. It targets one runtime: **
 ## Install (recommended: pinned by URL and SHA256)
 
 ```bash
-!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
 pip downloads the 38 MB wheel (`38,057,515` bytes) from the Hugging Face CDN, **refuses it unless its SHA256 matches**, and installs 19 pinned dependencies from PyPI. Kaggle's own PyTorch, Triton and transformers are not replaced.
@@ -26,7 +26,7 @@ Prefix the command with `!` in a Kaggle shell cell; in a terminal drop the `!`.
 
 ::: {.callout-note}
 ## Which build is this?
-The project version is always `0.1.0`. The number after it in the file name (`-5-`) is the wheel **build tag**. Build 5 is the only published build and the current install target. Build 5 has run on Kaggle with Qwen2.5-0.5B-Instruct on one GPU. The multi-GPU runs of the stable line were made on build 3, which has been withdrawn; build 5 differs from it only in compatibility reporting and one error message. See [Release verification](release-verification.qmd).
+The project version is always `0.1.0`. The number after it in the file name (`-7-`) is the wheel **build tag**. Build 7 is the only published build. It has not itself been run on Kaggle; its equivalent `7rc1`, which differs only in the build tag and file manifest, has. See [Release verification](release-verification.qmd). If an older build is already installed, add `--force-reinstall --no-deps`.
 :::
 
 ## Alternative: the package index
@@ -35,7 +35,7 @@ The project version is always `0.1.0`. The number after it in the file name (`-5
 !pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/
 ```
 
-The index lists the same build-5 file with the same SHA256. It is a convenience: `--extra-index-url` makes pip consider PyPI as well, so a different project named `stokastisk` published on PyPI could in principle be chosen. The name is unregistered on PyPI today; the pinned command above removes the question. The existing index at `https://stokastisk-ai.github.io/stokastisk/simple/` is unchanged by this documentation site.
+The index lists the same build-7 file with the same SHA256. It is a convenience: `--extra-index-url` makes pip consider PyPI as well, so a different project named `stokastisk` published on PyPI could in principle be chosen. The name is unregistered on PyPI today; the pinned command above removes the question.
 
 ## Verify the installation
 

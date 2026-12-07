@@ -1,24 +1,24 @@
 ---
 title: "Releases, compatibility and known issues"
-description: "Stable and candidate Stokastisk releases, compatibility changes, known issues and production-readiness limits."
+description: "The current Stokastisk release (0.1.0 wheel build 7), compatibility changes, known issues and production-readiness limits."
 ---
 
-## Stable
+## Current release
 
-`0.1.0` wheel build 5, SHA-256 `fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e`. [GitHub release v0.1.0](https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0) · [Package index](https://stokastisk-ai.github.io/stokastisk/simple/) · [Release verification](../user-guide/release-verification.qmd)
+`0.1.0` wheel build 7, 38,057,907 bytes, SHA-256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4`. It is the only published build. [GitHub release v0.1.0](https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0) · [Hugging Face](https://huggingface.co/waqasm86/stokastisk) · [Package index](https://stokastisk-ai.github.io/stokastisk/simple/) · [Release verification](../user-guide/release-verification.qmd)
 
-## Candidate (experimental)
+## What was run
 
-`0.1.0-7rc1`, not published and not an install target. [Gemma 3 evidence](../evidence/candidate-7rc1.qmd) · [2026-12-06 runs](../evidence/reruns-2026-12-06.qmd). Publishing it as a new build is a separate decision that has not been taken.
+The candidate `0.1.0-7rc1` differs from build 7 only in `WHEEL` (the build tag) and `RECORD`. Its runs are the Kaggle evidence: [2026-12-06 runs](../evidence/reruns-2026-12-06.qmd) · [Gemma 3 benchmarks](../evidence/candidate-7rc1.qmd). Build 7's own bytes have not been run on Kaggle.
 
 ## Compatibility changes
 
-Build 5 differs from build 3 only in compatibility reporting and one error message. 7rc1 changes one attention source file for SM75.
+Build 7 changes one attention source file so that Gemma 3 (FP32) fits the T4's shared memory ([details](../sdk/triton-attention.qmd)). No CUDA binary was rebuilt and no dependency pin changed. Earlier builds are withdrawn. To replace an installed older build, add `--force-reinstall --no-deps` to the install command.
 
 ## Known issues
 
-* Gemma 3 1B IT does not start on build 5 on a T4.
-* Installing build 5 downgrades `pydantic-settings` from 2.16.3 to 2.16.2.
+* `stokastisk.check_model()` inside the wheel reports only the earlier build-3 runs.
+* Installing build 7 downgrades `pydantic-settings` from 2.16.3 to 2.16.2.
 * The Kaggle image already has `pip check` conflicts (eight in the 2026-12-04 session); Stokastisk added none.
 * The Enigma console does not mark a reply that was cut off at *Max new tokens*.
 

@@ -4,7 +4,7 @@ description: "How the Stokastisk wheel is built: byte-pinned vLLM 0.25.1 natives
 guide-section: "Design"
 ---
 
-This page explains provenance and process from the repository's build scripts, `BUILD.md`, `RELEASE.json`, `VERSION_POLICY.md` and the build-5 audit archive. It does not document the whole upstream vLLM tree.
+This page explains provenance and process from the repository's build scripts, `BUILD.md`, `RELEASE.json`, `VERSION_POLICY.md` and the build audit archives. It does not document the whole upstream vLLM tree.
 
 ## Native binaries
 

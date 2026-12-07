@@ -41,7 +41,7 @@ Everything else is untested, experimental or unsupported and is labelled so. "Pr
 5. Only the three models above were run. Other checkpoints, including other `Qwen2ForCausalLM` models, report `UNKNOWN_REQUIRES_EVIDENCE`. The 7B run leaves little GPU memory.
 6. The observability exporters conflict with Kaggle's protobuf 7.x and are unsupported.
 7. `--extra-index-url` (the optional convenience index) also searches PyPI; the recommended command does not.
-8. Build 5 has run on a GPU only with Qwen2.5-0.5B-Instruct TP=1. Its multi-GPU layouts rest on build 3 evidence; if a defect existed in a path they share, it would be in both.
+8. Build 7's own bytes have not run on a GPU. The runs behind it used `7rc1`, which differs only in the build tag and file manifest.
 9. TP=2, PP=2 and replicas are slower than TP=1 for a model that fits one T4. No throughput figure is promised.
 10. Python 3.13 only; Kaggle's dual T4 image only. Other GPUs (including L4/SM89) are not implemented.
 

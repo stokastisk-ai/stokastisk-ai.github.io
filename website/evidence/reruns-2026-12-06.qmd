@@ -1,11 +1,11 @@
 ---
 title: "Notebooks 05–07: Qwen2.5 regression and live Gemma 3"
-description: "Kaggle dual Tesla T4 results of 2026-12-06 on the experimental Stokastisk 0.1.0-7rc1 candidate: Qwen2.5 regression, Gemma 3 in TP=1, TP=2 and PP=2, and verified Playground jobs."
+description: "Kaggle dual Tesla T4 results of 2026-12-06 on Stokastisk 0.1.0-7rc1, the tested equivalent of wheel build 7: Qwen2.5 regression, Gemma 3 in TP=1, TP=2 and PP=2, and verified Playground jobs."
 ---
 
 ::: {.callout-warning}
 ## Experimental artifact
-These results belong to the unpublished candidate `0.1.0-7rc1`, not to stable build 5.
+These results were produced by `0.1.0-7rc1`. The published build 7 differs from it only in the build tag and file manifest; build 7's own bytes were not run.
 :::
 
 Kaggle 2 × Tesla T4, dates in UTC, connector commit `2b94aff33a2746e3c4b3000c28c53ff7125b4928`. The executed code cells are the generated ones. Every evidence archive manifest verified. Raw archives are not published; the redacted records are.
