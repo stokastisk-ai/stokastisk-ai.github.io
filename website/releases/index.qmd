@@ -9,7 +9,7 @@ description: "Stable and candidate Stokastisk releases, compatibility changes, k
 
 ## Candidate (experimental)
 
-`0.1.0-7rc1`, not published and not an install target. [Evidence](../evidence/candidate-7rc1.qmd).
+`0.1.0-7rc1`, not published and not an install target. [Gemma 3 evidence](../evidence/candidate-7rc1.qmd) · [2026-12-06 runs](../evidence/reruns-2026-12-06.qmd). Publishing it as a new build is a separate decision that has not been taken.
 
 ## Compatibility changes
 
@@ -20,6 +20,6 @@ Build 5 differs from build 3 only in compatibility reporting and one error messa
 * Gemma 3 1B IT does not start on build 5 on a T4.
 * Installing build 5 downgrades `pydantic-settings` from 2.16.3 to 2.16.2.
 * The Kaggle image already has `pip check` conflicts (eight in the 2026-12-04 session); Stokastisk added none.
-* Qwen2.5 has not been re-run on the 7rc1 candidate.
+* The Enigma console does not mark a reply that was cut off at *Max new tokens*.
 
 [Changelog](../changelog.qmd) · [Readiness and limitations](../user-guide/production-limitations.qmd)

@@ -26,7 +26,7 @@ Prefix the command with `!` in a Kaggle shell cell; in a terminal drop the `!`.
 
 ::: {.callout-note}
 ## Which build is this?
-The project version is always `0.1.0`. The number after it in the file name (`-5-`) is the wheel **build tag**. Build 5 is the only published build and the current install target. The Kaggle GPU runs documented on this site were made on build 3, which has been withdrawn; build 5 differs from it only in compatibility reporting and one error message. See [Release verification](release-verification.qmd).
+The project version is always `0.1.0`. The number after it in the file name (`-5-`) is the wheel **build tag**. Build 5 is the only published build and the current install target. Build 5 has run on Kaggle with Qwen2.5-0.5B-Instruct on one GPU. The multi-GPU runs of the stable line were made on build 3, which has been withdrawn; build 5 differs from it only in compatibility reporting and one error message. See [Release verification](release-verification.qmd).
 :::
 
 ## Alternative: the package index

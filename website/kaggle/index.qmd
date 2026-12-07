@@ -1,6 +1,6 @@
 ---
 title: "Kaggle notebooks"
-description: "The generated Enigma and Stokastisk Kaggle notebooks: what each proves, which secrets it needs, and which have not yet run on a GPU."
+description: "The generated Enigma and Stokastisk Kaggle notebooks: what each proves, which secrets it needs, and its latest result."
 ---
 
 Notebooks are generated in the Enigma repository and copied unchanged into `stokastisk/notebooks/`. Run each in a fresh session with *GPU T4 × 2* and *Internet ON*; do not edit generated cells.
@@ -11,8 +11,8 @@ Notebooks are generated in the Enigma repository and copied unchanged into `stok
 | 02 stable SDK | build-5 validation | none | finite | HISTORICAL pass |
 | 03 Enigma/Firebase integration | end-to-end with Qwen2.5-0.5B | `ENIGMA_RUNTIME_TOKEN` | finite | HISTORICAL pass |
 | 04 Gemma 3 dual-T4 acceptance | candidate matrix | both | finite | PASS 2026-12-04 (earlier revision) |
-| 05 Qwen2.5 regression on 7rc1 | candidate regression | none | finite | NOT_TESTED |
-| 06 TP=1 Playground and live health | close two gaps | both | finite | NOT_TESTED |
-| 07 interactive Playground | manual use | both | interactive, explicit stop | NOT_TESTED |
+| 05 Qwen2.5 regression on 7rc1 | steps TP=1, TP=2, PP=2 | none | finite | PASS 2026-12-06 |
+| 06 Gemma 3 Playground and live health | acceptance, one layout at a time | both | finite | PASS 2026-12-06 |
+| 07 interactive Playground | manual use, one layout at a time | both | timed interactive | PASS 2026-12-06 |
 
-Notebooks 05–07 and the updated 04 are in open pull requests until merged. Secrets are `ENIGMA_RUNTIME_TOKEN` and `HF_TOKEN`. Download the evidence ZIP before ending a session. FAIL, BLOCKED, SKIPPED and NOT_TESTED are different results.
+No notebook needs a variable edited between layouts (05–07). Results are listed in [2026-12-06 runs](../evidence/reruns-2026-12-06.qmd). Secrets are `ENIGMA_RUNTIME_TOKEN` and `HF_TOKEN`. Download the evidence ZIP before ending a session. FAIL, BLOCKED, SKIPPED and NOT_TESTED are different results.

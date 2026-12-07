@@ -21,16 +21,38 @@
   "gemma3-build5-2026-12-03": {
    "page": "/sdk/triton-attention.html",
    "date": "2026-12-03"
+  },
+  "qwen25-7rc1-2026-12-06": {
+   "file": "data/evidence/candidate-7rc1-2026-12-06-qwen25.json",
+   "page": "/evidence/reruns-2026-12-06.html",
+   "date": "2026-12-06"
+  },
+  "live-7rc1-2026-12-06": {
+   "file": "data/evidence/candidate-7rc1-2026-12-06-live.json",
+   "page": "/evidence/reruns-2026-12-06.html",
+   "date": "2026-12-06"
+  },
+  "build5-2026-12-03": {
+   "page": "/user-guide/release-verification.html",
+   "date": "2026-12-03"
   }
  },
  "capabilities": [
+  {
+   "group": "Stokastisk",
+   "capability": "Qwen2.5-0.5B-Instruct TP=1, FP16: serve and generate, Enigma end to end",
+   "artifact": "build 5",
+   "state": "PASS",
+   "evidence": "build5-2026-12-03",
+   "note": ""
+  },
   {
    "group": "Stokastisk",
    "capability": "Qwen2.5-0.5B-Instruct TP=1/TP=2/PP=2, FP16",
    "artifact": "build 3",
    "state": "HISTORICAL",
    "evidence": "stokastisk-build3-kaggle",
-   "note": "inherited by build 5; build 5 not run on a GPU for this"
+   "note": "distributed layouts not repeated on build 5"
   },
   {
    "group": "Stokastisk",
@@ -106,19 +128,19 @@
   },
   {
    "group": "Stokastisk",
-   "capability": "Qwen2.5 regression",
+   "capability": "Qwen2.5-0.5B and 3B TP=1/TP=2/PP=2, Coder-7B TP=2/PP=2, FP16: serving, streaming, shutdown",
    "artifact": "7rc1",
-   "state": "NOT_TESTED",
-   "evidence": null,
-   "note": "notebook 05"
+   "state": "PASS",
+   "evidence": "qwen25-7rc1-2026-12-06",
+   "note": "experimental artifact; Coder-7B does not fit one T4"
   },
   {
    "group": "Stokastisk",
    "capability": "Structured output",
    "artifact": "7rc1",
-   "state": "NOT_TESTED",
-   "evidence": null,
-   "note": "notebook 05"
+   "state": "PASS",
+   "evidence": "qwen25-7rc1-2026-12-06",
+   "note": "schema-constrained reply in all 8 Qwen cases"
   },
   {
    "group": "Enigma",
@@ -133,32 +155,32 @@
    "capability": "Playground TP=2, two verified jobs",
    "artifact": "7rc1",
    "state": "PASS",
-   "evidence": "candidate-7rc1-2026-12-04",
-   "note": ""
+   "evidence": "live-7rc1-2026-12-06",
+   "note": "repeated after 2026-12-04"
   },
   {
    "group": "Enigma",
    "capability": "Playground PP=2, two verified jobs",
    "artifact": "7rc1",
    "state": "PASS",
-   "evidence": "candidate-7rc1-2026-12-04",
+   "evidence": "live-7rc1-2026-12-06",
+   "note": "repeated after 2026-12-04"
+  },
+  {
+   "group": "Enigma",
+   "capability": "Playground TP=1, verified jobs",
+   "artifact": "7rc1",
+   "state": "PASS",
+   "evidence": "live-7rc1-2026-12-06",
    "note": ""
   },
   {
    "group": "Enigma",
-   "capability": "Playground TP=1",
+   "capability": "Independent live health check, TP=1/TP=2/PP=2",
    "artifact": "7rc1",
-   "state": "NOT_TESTED",
-   "evidence": null,
-   "note": "notebook 06"
-  },
-  {
-   "group": "Enigma",
-   "capability": "Independent live health check",
-   "artifact": "7rc1",
-   "state": "NOT_TESTED",
-   "evidence": null,
-   "note": "notebook 06"
+   "state": "PASS",
+   "evidence": "live-7rc1-2026-12-06",
+   "note": ""
   }
  ]
 }

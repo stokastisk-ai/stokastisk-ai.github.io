@@ -28,7 +28,7 @@ Environment of those runs: Kaggle 2 × Tesla T4, Python 3.13.16, PyTorch 2.11.0+
 
 ::: {.callout-important}
 ## Build 3 was tested, build 5 is current
-Builds 4 and 5 were **not** run on Kaggle. Build 5 differs from build 3 only in compatibility reporting and one error message; the audits prove the vLLM tree, native binaries, dependency pins and executable SDK code unchanged, so the build-3 evidence is **inherited** for those paths. See [Release verification](release-verification.qmd).
+The notebooks above ran on build 3. Build 5 has since run on Kaggle only with Qwen2.5-0.5B-Instruct TP=1; build 4 never ran there. Build 5 differs from build 3 only in compatibility reporting and one error message; the audits prove the vLLM tree, native binaries, dependency pins and executable SDK code unchanged, so the build-3 evidence is **inherited** for those paths. See [Release verification](release-verification.qmd).
 :::
 
 ## What the notebook 15 stages proved

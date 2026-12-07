@@ -18,4 +18,4 @@ Work on a branch, open a pull request, record the tests actually run. Pull reque
 
 ## Release engineering
 
-Published wheels and tags are never overwritten. A candidate becomes a build only after the [release acceptance checklist](https://github.com/stokastisk-ai/stokastisk/blob/d46873ed85aad82915969c81e995c700f9475b64/docs/RELEASE_ACCEPTANCE_CHECKLIST.md) passes and the owner approves. (The checklist arrives with the open 7rc1 evidence pull request.)
+Published wheels and tags are never overwritten. A candidate becomes a build only after the [release acceptance checklist](https://github.com/stokastisk-ai/stokastisk/blob/main/docs/RELEASE_ACCEPTANCE_CHECKLIST.md) passes and the owner approves.
