@@ -3,7 +3,7 @@
  "note": "Immutable inputs of the documentation build. Change deliberately; the workflow never follows a branch tip.",
  "sdk": {
   "repository": "https://github.com/stokastisk-ai/stokastisk",
-  "commit": "dfcee78d54a5860a04d8d7f3be5f9ee8a6cbe241",
+  "commit": "f2414862f191afbc0d6d40623df209426cae3bf4",
   "project_version": "0.1.0",
   "current_wheel_build": 5
  },
