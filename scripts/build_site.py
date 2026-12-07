@@ -76,7 +76,7 @@ def agent_files(site_src: Path, out: Path) -> None:
         index.setdefault(section, []).append(f"- [{meta.get('title', rel.name)}]({BASE}{rel.as_posix()}.html): {meta.get('description', '')}")
         full.append(f"<!-- {BASE}{rel.as_posix()}.html -->\n\n{text}")
     head = ("# Stokastisk AI\n\n> Stokastisk: Python 3.13 SDK around a bundled vLLM 0.25.1 for Kaggle's dual Tesla T4 (SM75, CUDA 13.0). "
-            "Enigma: its Firebase-based console. Stable wheel: 0.1.0 build 5. Candidate 0.1.0-7rc1 is experimental.\n")
+            "Enigma: its Firebase-based console. Published wheel: 0.1.0 build 7 (the only build); its Kaggle evidence comes from the equivalent 0.1.0-7rc1.\n")
     (out / "llms.txt").write_text(head + "".join(f"\n## {s}\n\n" + "\n".join(v) + "\n" for s, v in sorted(index.items())), encoding="utf-8")
     (out / "llms-full.txt").write_text(head + "\n" + "\n---\n\n".join(full), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n\nLlms-txt: {BASE}llms.txt\nLlms-txt: {BASE}llms-full.txt\n")

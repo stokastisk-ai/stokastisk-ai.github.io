@@ -7,14 +7,12 @@ description: "Which exact checkpoints ran on Stokastisk with Kaggle dual T4, in 
 
 | Model | Checkpoint | Runtime | Wheel | State |
 |---|---|---|---|---|
-| Qwen2.5-0.5B-Instruct (TP=1) | BF16 | FP16 | build 5 | PASS: 2026-12-03 |
-| Qwen2.5-0.5B-Instruct (TP=1, TP=2, PP=2, replicas) | BF16 | FP16 | build 3 | HISTORICAL (inherited by build 5) |
-| Qwen2.5-3B-Instruct (TP=2, PP=2) | BF16 | FP16 | build 3 | HISTORICAL |
-| Qwen2.5-Coder-7B-Instruct (TP=2, PP=2) | BF16 | FP16 | build 3 | HISTORICAL |
-| google/gemma-3-1b-it (TP=1, TP=2, PP=2) | BF16 | FP32 | 7rc1 | EXPERIMENTAL: passed 2026-12-04 and 2026-12-06 |
-| google/gemma-3-1b-it | BF16 | FP32 | build 5 | FAIL: kernel shared memory |
+| Qwen2.5-0.5B-Instruct and 3B-Instruct (TP=1, TP=2, PP=2) | BF16 | FP16 | 7rc1 | PASS: 2026-12-06 |
+| Qwen2.5-Coder-7B-Instruct (TP=2, PP=2) | BF16 | FP16 | 7rc1 | PASS: 2026-12-06 |
+| google/gemma-3-1b-it (TP=1, TP=2, PP=2) | BF16 | FP32 | 7rc1 | PASS: 2026-12-04 and 2026-12-06 (PP is experimental) |
 | google/gemma-3-1b-it | BF16 | FP16 | any | BLOCKED: engine refuses |
-| Qwen2.5-0.5B-Instruct and 3B-Instruct (TP=1, TP=2, PP=2) | BF16 | FP16 | 7rc1 | EXPERIMENTAL: passed 2026-12-06 |
-| Qwen2.5-Coder-7B-Instruct (TP=2, PP=2) | BF16 | FP16 | 7rc1 | EXPERIMENTAL: passed 2026-12-06 |
+| Qwen2.5-0.5B-Instruct (replicas) | BF16 | FP16 | build 3 | HISTORICAL |
+
+`7rc1` differs from the published **build 7** only in the build tag and file manifest. Build 7's own bytes have not been run on Kaggle.
 
 No claim is made for other Gemma or Qwen sizes, quantized checkpoints or other families. Gemma requires accepting its licence on Hugging Face and an `HF_TOKEN` Kaggle Secret.

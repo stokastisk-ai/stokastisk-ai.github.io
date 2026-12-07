@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://stokastisk-ai.github.io/"
-PIN = "stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+PIN = "stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 SECRETS = {"huggingface": r"\bhf_[A-Za-z0-9]{30,}", "github": r"\bgh[pousr]_[A-Za-z0-9]{30,}", "google-api-key": r"\bAIza[0-9A-Za-z_-]{35}",
            "oauth-secret": r"GOCSPX-[A-Za-z0-9_-]{10,}", "runtime-credential": r"\befb1\.[A-Za-z0-9_-]{40,}",
            "private-key": r"BEGIN (?:RSA |EC )?PRIVATE KEY-----\s*\n?[A-Za-z0-9+/]{40}", "jwt": r"\beyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}\.",

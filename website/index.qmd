@@ -28,7 +28,7 @@ Control plane and observability console for Stokastisk runtimes: heartbeats, GPU
 In a Kaggle notebook with *GPU T4 × 2*, *Internet ON* and Python 3.13:
 
 ```bash
-!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
 ```python
@@ -52,7 +52,6 @@ flowchart LR
 
 | Artifact | Status |
 |---|---|
-| Wheel `0.1.0` build 5 | **Stable** install target. Qwen2.5-0.5B TP=1 ran on it on 2 × T4; its multi-GPU evidence is inherited from build 3. Gemma 3 does not start on it. |
-| Candidate `0.1.0-7rc1` | **Experimental**, unpublished. Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) passed on 2 × T4 on 2026-12-06. |
+| Wheel `0.1.0` build 7 | **The only published build.** Its tested equivalent `7rc1` (differs only in build tag and file manifest) passed Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) on 2 × T4 on 2026-12-06. Build 7's own bytes have not been run on Kaggle. |
 
 See the [capability matrix](evidence/index.qmd) and [measured benchmarks](evidence/candidate-7rc1.qmd), including the [2026-12-06 runs](evidence/reruns-2026-12-06.qmd). Stokastisk does not support arbitrary models or GPUs.

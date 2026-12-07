@@ -18,10 +18,6 @@
    "page": "/user-guide/kaggle-examples.html",
    "date": "2026-11-14"
   },
-  "gemma3-build5-2026-12-03": {
-   "page": "/sdk/triton-attention.html",
-   "date": "2026-12-03"
-  },
   "qwen25-7rc1-2026-12-06": {
    "file": "data/evidence/candidate-7rc1-2026-12-06-qwen25.json",
    "page": "/evidence/reruns-2026-12-06.html",
@@ -31,20 +27,16 @@
    "file": "data/evidence/candidate-7rc1-2026-12-06-live.json",
    "page": "/evidence/reruns-2026-12-06.html",
    "date": "2026-12-06"
-  },
-  "build5-2026-12-03": {
-   "page": "/user-guide/release-verification.html",
-   "date": "2026-12-03"
   }
  },
  "capabilities": [
   {
    "group": "Stokastisk",
-   "capability": "Qwen2.5-0.5B-Instruct TP=1, FP16: serve and generate, Enigma end to end",
-   "artifact": "build 5",
-   "state": "PASS",
-   "evidence": "build5-2026-12-03",
-   "note": ""
+   "capability": "The published build-7 file itself on Kaggle",
+   "artifact": "build 7",
+   "state": "NOT_TESTED",
+   "evidence": "",
+   "note": "CPU audit only; see the 7rc1 rows"
   },
   {
    "group": "Stokastisk",
@@ -52,7 +44,7 @@
    "artifact": "build 3",
    "state": "HISTORICAL",
    "evidence": "stokastisk-build3-kaggle",
-   "note": "distributed layouts not repeated on build 5"
+   "note": "repeated on 7rc1 on 2026-12-06"
   },
   {
    "group": "Stokastisk",
@@ -61,14 +53,6 @@
    "state": "HISTORICAL",
    "evidence": "stokastisk-build3-kaggle",
    "note": ""
-  },
-  {
-   "group": "Stokastisk",
-   "capability": "Gemma 3 1B IT, FP32",
-   "artifact": "build 5",
-   "state": "FAIL",
-   "evidence": "gemma3-build5-2026-12-03",
-   "note": "global attention needs 81920 bytes of shared memory"
   },
   {
    "group": "Stokastisk",
@@ -92,7 +76,7 @@
    "artifact": "7rc1",
    "state": "PASS",
    "evidence": "candidate-7rc1-2026-12-04",
-   "note": "experimental artifact"
+   "note": "7rc1 = build 7 except build tag and file manifest"
   },
   {
    "group": "Stokastisk",
@@ -100,7 +84,7 @@
    "artifact": "7rc1",
    "state": "PASS",
    "evidence": "candidate-7rc1-2026-12-04",
-   "note": "experimental artifact"
+   "note": "7rc1 = build 7 except build tag and file manifest"
   },
   {
    "group": "Stokastisk",
@@ -132,7 +116,7 @@
    "artifact": "7rc1",
    "state": "PASS",
    "evidence": "qwen25-7rc1-2026-12-06",
-   "note": "experimental artifact; Coder-7B does not fit one T4"
+   "note": "Coder-7B does not fit one T4"
   },
   {
    "group": "Stokastisk",
