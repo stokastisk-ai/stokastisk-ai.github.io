@@ -21,6 +21,6 @@ Prompts, replies and streamed chunks are stored in Firestore, readable by worksp
 
 * The runtime both produces an answer and declares its hash; a holder of a runtime credential is trusted to run the real model.
 * Conversation, audit, telemetry and diagnostic writes are not rate limited by rules. The daily quota is shared by the whole project, so one account can exhaust it for everyone.
-* Disabling a user does not revoke the runtime keys they created; those must be revoked separately.
+* Disabling a user with the admin tool also revokes the runtime keys they issued; re-enabling does not restore them.
 * App Check is not enforced.
 * The hosting Content-Security-Policy still allows inline scripts, which a static Next.js export requires.
