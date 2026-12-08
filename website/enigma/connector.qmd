@@ -12,4 +12,6 @@ The connector uses only public Stokastisk APIs: `ServerProcess`, `serving.stream
 | Job claim poll | 3 s busy, 15 s idle |
 | Stream flush | 1 s |
 
+These are the defaults; see [Request latency](latency.qmd) for the interactive profile and what it costs.
+
 On a clean stop it marks its run `ended`, stops the server it started and releases the GPUs. It does not manage runtimes other than its own. The notebooks pin an exact connector commit.
