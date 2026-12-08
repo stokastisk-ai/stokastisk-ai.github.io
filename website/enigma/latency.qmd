@@ -1,0 +1,89 @@
+---
+title: "Request latency"
+description: "How a prompt travels between the browser and the GPU, which settings change the delay, what they cost on the Firebase free tier, and how to measure it."
+---
+
+This page is about delivery delay, not GPU speed. The model stays loaded between prompts.
+
+```{mermaid}
+sequenceDiagram
+  participant B as Browser
+  participant F as Cloud Firestore
+  participant C as Connector (GPU host)
+  participant V as Local vLLM server
+  B->>F: job and prompt (one batch)
+  C->>F: claim poll, then claim
+  C->>V: streaming chat request
+  V-->>C: server-sent events
+  C->>F: first text at once, then one commit per batch window
+  F-->>B: listeners deliver job state and text batches
+  C->>F: completion with SHA-256
+```
+
+Firestore is the only channel. The GPU host makes outbound HTTPS requests and exposes no public port. Access is decided by Security Rules for both the browser and the runtime key.
+
+## Profiles
+
+Connector 0.2.0. An explicit `ENIGMA_*` value wins over the profile, and the profile over the default.
+
+| Setting | Default | `ENIGMA_PROFILE=interactive` |
+|---|---|---|
+| `ENIGMA_CLAIM_POLL_S` | 3 s | 0.5 s |
+| `ENIGMA_CLAIM_POLL_IDLE_S` | 15 s | 2 s |
+| `ENIGMA_FLUSH_S` | 1 s | 0.25 s |
+| `ENIGMA_TIMING` | off | on |
+
+The interactive profile lasts `ENIGMA_INTERACTIVE_MINUTES` (30, at most 60) or until the quota runs out, then reverts. Other switches: `ENIGMA_HTTP=urllib` turns off connection reuse. Notebooks 01 to 07 still run connector 0.1.0, which has none of this.
+
+## Cost on the free tier
+
+The free quota is 50,000 reads and 20,000 writes per day for the whole project, reset around midnight US Pacific time; an empty query still costs one read. Estimates: an active default connector reads 1,500 to 4,500 documents per hour, an interactive one 6,800 to 20,000. Each text batch is two writes, so 0.25 s batches use about four times the writes of 1 s batches. There is no per-tenant limit.
+
+## Measuring
+
+In the Playground, the **Latency** panel records timings when you switch it on. They stay in the browser tab and contain no prompt or reply text. Each phase uses one clock only:
+
+| Phase | Clock |
+|---|---|
+| Submit to stored; submit to first text on screen; longest pause; submit to finished | browser |
+| Waiting for the runtime; claimed to first text stored; first stored to finished | Firestore server |
+| Model to first text; first text to stored | connector (needs `ENIGMA_TIMING=1`) |
+
+Phases overlap and do not add up. With fewer than 20 requests, p95 and p99 are close to the maximum.
+
+## Measurements
+
+| Evidence | Connector | What it shows |
+|---|---|---|
+| Emulator comparison, 2026-12-09, **test only** | 0.1.0 `cafc74b` against 0.2.0 `509aade` | below |
+| Kaggle runs with `7rc1`, 2026-12-06 | 0.1.0 | function, not transport latency |
+| Kaggle notebook 08 | 0.2.0 `ed0d284` | **not run yet** |
+
+Emulator comparison: fake model, an assumed 80 ms per request, 20 trials each. Not a GPU, Kaggle or production measurement.
+
+| p50 / p95, ms | 0.1.0 | 0.2.0 default | 0.2.0 interactive |
+|---|---|---|---|
+| Job pickup | 1322 / 3392 | 925 / 2788 | 377 / 599 |
+| First model chunk to stored | 210 / 310 | 114 / 147 | 101 / 166 |
+| Between stored batches | 660 / 1040 | 656 / 1021 | 249 / 284 |
+| Submit to done | 3810 / 5776 | 3155 / 4953 | 2507 / 3066 |
+| Queries per active minute | 40 | 24 | 108 |
+
+The goal of picking a job up within 500 ms at p95 was **not** met under that delay. Raw files: [benchmark directory](https://github.com/stokastisk-ai/enigma/tree/main/docs/benchmarks/2026-12-09-emulator-transport).
+
+## Measuring on Kaggle
+
+Notebook `08_enigma_stokastisk_low_latency` needs a T4 x2 session, Internet, and the secret `ENIGMA_RUNTIME_TOKEN` (plus `HF_TOKEN` for the Gemma preset only). It measures the local server first, then asks you to send prompts from the Playground under each profile, and exports JSON, CSV and an evidence archive. Screenshot the Latency panel yourself: browser timings are not in the export.
+
+## Not built
+
+A Realtime Database wake-up signal or text stream is not possible safely here: its rules cannot read Firestore membership or key revocation, and the free plan has no trusted server to copy them. A Firestore listener in the connector is possible but not built; it needs gRPC libraries on the GPU host and a revocation test first.
+
+## Troubleshooting
+
+| Symptom | Look at |
+|---|---|
+| Slow first token | *Waiting for the runtime* (polling), then *Model to first text* (model, queue, cold start) |
+| Bursty text | batch window and *Longest pause* |
+| "Cut off at the token limit" | raise *Max new tokens* |
+| Quota message | wait for the daily reset; do not enable billing |

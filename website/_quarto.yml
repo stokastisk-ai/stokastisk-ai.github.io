@@ -72,6 +72,7 @@ website:
             - enigma/playground.qmd
             - enigma/monitoring.qmd
             - enigma/connector.qmd
+            - enigma/latency.qmd
             - enigma/troubleshooting.qmd
         - section: "Firebase infrastructure"
           contents:
