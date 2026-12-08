@@ -24,7 +24,7 @@ Firestore is the only channel. The GPU host makes outbound HTTPS requests and ex
 
 ## Profiles
 
-Connector 0.2.0. An explicit `ENIGMA_*` value wins over the profile, and the profile over the default.
+Connector 0.1.0 from commit `9dd82b4`. The version number did not change; builds are told apart by commit. (Commits `ed0d284` to `353caa6` briefly said 0.2.0.) An explicit `ENIGMA_*` value wins over the profile, and the profile over the default.
 
 | Setting | Default | `ENIGMA_PROFILE=interactive` |
 |---|---|---|
@@ -33,7 +33,7 @@ Connector 0.2.0. An explicit `ENIGMA_*` value wins over the profile, and the pro
 | `ENIGMA_FLUSH_S` | 1 s | 0.25 s |
 | `ENIGMA_TIMING` | off | on |
 
-The interactive profile lasts `ENIGMA_INTERACTIVE_MINUTES` (30, at most 60) or until the quota runs out, then reverts. Other switches: `ENIGMA_HTTP=urllib` turns off connection reuse. Notebooks 01 to 07 still run connector 0.1.0, which has none of this.
+The interactive profile lasts `ENIGMA_INTERACTIVE_MINUTES` (30, at most 60) or until the quota runs out, then reverts. Other switches: `ENIGMA_HTTP=urllib` turns off connection reuse. Notebooks 01 to 07 pin earlier commits, which have none of this.
 
 ## Cost on the free tier
 
@@ -51,17 +51,19 @@ In the Playground, the **Latency** panel records timings when you switch it on. 
 
 Phases overlap and do not add up. With fewer than 20 requests, p95 and p99 are close to the maximum.
 
+**Download JSON** or **Download CSV** saves what the tab holds: durations in milliseconds with their clock, status, profile, connector version, model and layout when reported, and a short hash of the job id. No prompt, reply, account or job id. Empty means not observed. The samples are discarded on reload, sign-out and workspace change. *First text received* is when the listener delivered it; *on screen* is the animation frame after it was committed to the page.
+
 ## Measurements
 
 | Evidence | Connector | What it shows |
 |---|---|---|
-| Emulator comparison, 2026-12-09, **test only** | 0.1.0 `cafc74b` against 0.2.0 `509aade` | below |
-| Kaggle runs with `7rc1`, 2026-12-06 | 0.1.0 | function, not transport latency |
-| Kaggle notebook 08 | 0.2.0 `ed0d284` | **not run yet** |
+| Emulator comparison, 2026-12-09, **test only** | `cafc74b` (before) against `509aade` (after) | below |
+| Kaggle runs with `7rc1`, 2026-12-06 | earlier commits | function, not transport latency |
+| Kaggle notebook 08, wheel build 7 | `9dd82b4` | **not run yet** |
 
 Emulator comparison: fake model, an assumed 80 ms per request, 20 trials each. Not a GPU, Kaggle or production measurement.
 
-| p50 / p95, ms | 0.1.0 | 0.2.0 default | 0.2.0 interactive |
+| p50 / p95, ms | before | after, default | after, interactive |
 |---|---|---|---|
 | Job pickup | 1322 / 3392 | 925 / 2788 | 377 / 599 |
 | First model chunk to stored | 210 / 310 | 114 / 147 | 101 / 166 |
@@ -73,7 +75,15 @@ The goal of picking a job up within 500 ms at p95 was **not** met under that del
 
 ## Measuring on Kaggle
 
-Notebook `08_enigma_stokastisk_low_latency` needs a T4 x2 session, Internet, and the secret `ENIGMA_RUNTIME_TOKEN` (plus `HF_TOKEN` for the Gemma preset only). It measures the local server first, then asks you to send prompts from the Playground under each profile, and exports JSON, CSV and an evidence archive. Screenshot the Latency panel yourself: browser timings are not in the export.
+Notebook [`08_enigma_stokastisk_low_latency`](https://github.com/stokastisk-ai/stokastisk/blob/main/notebooks/08_enigma_stokastisk_low_latency.ipynb) installs wheel build 7 and measures one model per run (default Qwen2.5-0.5B-Instruct, TP=1).
+
+1. T4 x2 session with Internet, secret `ENIGMA_RUNTIME_TOKEN` (and `HF_TOKEN` for the Gemma preset only).
+2. Build 7 pins `pydantic-settings==2.16.2`, replacing a newer copy. Release 2.16.3 fixed a symlink issue in `SecretsSettingsSource`, which Stokastisk and its bundled vLLM do not use. The notebook installs only after you set `ACKNOWLEDGE_PYDANTIC_SETTINGS_DOWNGRADE = True`.
+3. In the Playground switch on recording and keep *Max new tokens* 256 and *Temperature* 0.2.
+4. For each profile, send the prompts the notebook lists (20 in `full` mode, 5 in `quick`). Do not reload the page.
+5. Press **Download JSON**, supply the file to cell `08-8`, then run `08-9` again.
+
+A job counts only if it was sent while that profile was serving, used a listed prompt and those settings, succeeded first time and reported that profile. Each counted request is replayed against the local server, so local and remote are paired. Without the browser file, browser times are reported as not verified.
 
 ## Not built
 
